@@ -1,0 +1,384 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AK GAMING ARENA</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #080808;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 17px 15px;
+  background: #101010;
+  border-bottom: 2px solid #ff9900;
+}
+
+.logo {
+  color: #ffae00;
+  font-size: 17px;
+  font-weight: 900;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  font-size: 12px;
+  margin-left: 10px;
+  font-weight: bold;
+}
+
+.hero {
+  min-height: 510px;
+  padding: 65px 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background:
+    linear-gradient(90deg,rgba(0,0,0,.88),rgba(0,0,0,.35)),
+    linear-gradient(0deg,#080808,transparent),
+    url("https://in-exstatic-vivofs.vivo.com/bCy1HLzT9bUXp6Mb/IN-IQOO/video/20240722/95c3c36f5df94375b8ca615b80bb737b_w2400_h1080.jpg_q1.webp");
+  background-size: cover;
+  background-position: center;
+}
+
+.tag {
+  color: #ffad00;
+  font-weight: bold;
+  letter-spacing: 3px;
+  margin-bottom: 20px;
+}
+
+.hero h1 {
+  font-size: 43px;
+  line-height: 1.15;
+  font-weight: 900;
+  text-shadow: 2px 3px 8px black;
+}
+
+.hero h1 span {
+  color: #ffad00;
+}
+
+.hero h2 {
+  margin-top: 15px;
+  color: #ffad00;
+  font-size: 19px;
+}
+
+.hero p {
+  color: #ddd;
+  margin-top: 15px;
+  line-height: 1.6;
+  max-width: 400px;
+}
+
+.btn {
+  display: inline-block;
+  background: linear-gradient(135deg,#ffdc39,#ff8c00);
+  color: black;
+  text-decoration: none;
+  font-weight: 900;
+  padding: 15px 23px;
+  border-radius: 5px;
+  margin-top: 25px;
+  text-align: center;
+}
+
+.secondary {
+  display: inline-block;
+  color: white;
+  border: 1px solid #ffad00;
+  padding: 14px 20px;
+  border-radius: 5px;
+  text-decoration: none;
+  margin: 10px 5px 0 0;
+}
+
+.section {
+  padding: 40px 17px;
+  text-align: center;
+}
+
+.section h2 {
+  font-size: 25px;
+  margin-bottom: 10px;
+}
+
+.orange {
+  color: #ffad00;
+}
+
+.section p {
+  color: #aaa;
+  line-height: 1.6;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 12px;
+  margin-top: 25px;
+}
+
+.card {
+  background: #151515;
+  border: 1px solid #a76a00;
+  border-radius: 10px;
+  padding: 23px 8px;
+}
+
+.card .emoji {
+  font-size: 32px;
+  margin-bottom: 12px;
+}
+
+.card h3 {
+  color: #ffad00;
+  font-size: 15px;
+  margin-bottom: 8px;
+}
+
+.card p {
+  font-size: 12px;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 15px;
+  margin-top: 25px;
+}
+
+.gallery img {
+  width: 100%;
+  height: 210px;
+  object-fit: cover;
+  border: 2px solid #ffad00;
+  border-radius: 10px;
+}
+
+.join {
+  padding: 45px 18px;
+  text-align: center;
+  background: linear-gradient(135deg,#281500,#080808);
+  border-top: 2px solid #a76a00;
+  border-bottom: 2px solid #a76a00;
+}
+
+.join h2 {
+  font-size: 29px;
+}
+
+footer {
+  text-align: center;
+  background: #101010;
+  padding: 28px 12px;
+  color: #888;
+  font-size: 12px;
+  line-height: 2;
+}
+
+footer strong {
+  color: #ffad00;
+  font-size: 17px;
+}
+
+@media(min-width:600px) {
+  .gallery {
+    grid-template-columns: repeat(3,1fr);
+  }
+
+  .hero {
+    padding-left: 8%;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">👑 AK GAMING ARENA</div>
+
+  <nav>
+    <a href="index.html">HOME</a>
+    <a href="register.html">JOIN</a>
+    <a href="status.html">STATUS</a>
+  </nav>
+</header>
+
+<section class="hero">
+
+  <div class="tag">⚡ WELCOME TO THE BATTLE</div>
+
+  <h1>
+    AK GAMING<br>
+    <span>ARENA</span>
+  </h1>
+
+  <h2>BGMI TOURNAMENT</h2>
+
+  <p>
+    PLAY • COMPETE • WIN
+
+    <br><br>
+    Show your skills, challenge the best
+    and fight your way to the champion title!
+  </p>
+
+  <div>
+    <a class="btn" href="register.html">
+      REGISTER NOW ➜
+    </a>
+
+    <br>
+
+    <a class="secondary" href="status.html">
+      CHECK PLAYER STATUS
+    </a>
+  </div>
+
+</section>
+<section class="section" id="live-tournaments">
+
+  <h2>🔥 LIVE <span class="orange">TOURNAMENTS</span></h2>
+
+  <div style="
+    background:#1a1a1a;
+    border:2px solid #ff8c00;
+    border-radius:15px;
+    padding:20px;
+    margin:20px auto;
+    max-width:500px;
+    text-align:center;
+    color:white;
+  ">
+
+    <h2 style="color:#ff8c00;">🏆 ERANGLE PRO LEAGUE</h2>
+
+    <h3>Entry Fee: ₹30 per person</h3>
+
+    <h3>💰 PRIZE POOL</h3>
+
+    <p>🥇 1st Place: ₹899</p>
+    <p>🥈 2nd Place: ₹559</p>
+    <p>🥉 3rd Place: ₹219</p>
+
+    <h3 style="color:#ffcc00;">Total Prize: ₹1,677</h3>
+
+    <a href="register.html" style="
+      display:inline-block;
+      background:#ff8c00;
+      color:black;
+      padding:12px 25px;
+      border-radius:8px;
+      text-decoration:none;
+      font-weight:bold;
+      margin-top:10px;
+    ">REGISTER NOW</a>
+
+  </div>
+
+</section>
+<section class="section">
+
+  <h2>WHY <span class="orange">JOIN US?</span></h2>
+
+  <p>Enter the arena and prove your skills.</p>
+
+  <div class="cards">
+
+    <div class="card">
+      <div class="emoji">🏆</div>
+      <h3>COMPETE</h3>
+      <p>Join exciting tournaments.</p>
+    </div>
+
+    <div class="card">
+      <div class="emoji">🎮</div>
+      <h3>PLAY</h3>
+      <p>Show your gaming skills.</p>
+    </div>
+
+    <div class="card">
+      <div class="emoji">🥇</div>
+      <h3>WIN</h3>
+      <p>Fight to become champion.</p>
+    </div>
+
+    <div class="card">
+      <div class="emoji">📊</div>
+      <h3>LEADERBOARD</h3>
+      <p>Track your performance.</p>
+    </div>
+
+  </div>
+
+</section>
+
+<section class="section">
+
+  <h2>BGMI <span class="orange">BATTLE GALLERY</span></h2>
+
+  <p>Experience the action. Fight for victory.</p>
+
+  <div class="gallery">
+
+    <img src="https://images.indianexpress.com/2021/08/Battlegrounds-Mobile-India-First-Look-1.jpg?w=1200"
+    alt="BGMI battlefield">
+
+    <img src="https://in-exstatic-vivofs.vivo.com/bCy1HLzT9bUXp6Mb/IN-IQOO/video/20240722/95c3c36f5df94375b8ca615b80bb737b_w2400_h1080.jpg_q1.webp"
+    alt="BGMI squad battle">
+
+    <img src="https://in-exstatic-vivofs.vivo.com/bCy1HLzT9bUXp6Mb/IN-IQOO/video/20240327/7767fd12e4734336892d6302dc445b9e_w2400_h1080.jpg_q1.webp"
+    alt="BGMI gaming action">
+
+  </div>
+
+</section>
+
+<section class="join">
+
+  <h2>READY TO <span class="orange">BATTLE?</span></h2>
+
+  <p style="margin-top:15px;color:#ccc;">
+    Your journey to becoming a champion starts here.
+  </p>
+
+  <a class="btn" href="register.html">
+    JOIN THE ARENA ➜
+  </a>
+
+</section>
+
+<footer>
+
+  <strong>👑 AK GAMING ARENA</strong>
+
+  <p>THE HOME OF COMPETITIVE GAMING</p>
+
+  <p>© 2026 AK GAMING ARENA. All Rights Reserved.</p>
+
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>
+

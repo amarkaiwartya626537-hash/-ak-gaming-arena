@@ -1,0 +1,215 @@
+body {
+  background: #101010;
+  color: white;
+  text-align: center;
+  font-family: Arial;
+  padding: 40px 15px;
+}
+
+h1 {
+  color: orange;
+}
+
+button {
+  background: orange;
+  padding: 14px 25px;
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+}
+/* MODERATOR LOGIN */
+
+.login-page {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  background: #080808;
+}
+
+.login-box {
+  width: 100%;
+  max-width: 380px;
+  padding: 30px 22px;
+  background: #1b1b1b;
+  border: 1px solid orange;
+  border-radius: 15px;
+  box-shadow: 0 0 20px #333;
+}
+
+.login-box h1 {
+  color: orange;
+  font-size: 23px;
+}
+
+.login-box h2 {
+  color: white;
+  font-size: 19px;
+}
+
+.login-box p {
+  color: #aaa;
+}
+
+.login-box label {
+  display: block;
+  text-align: left;
+  margin: 18px 0 8px;
+}
+
+.login-box input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 13px;
+  background: #292929;
+  color: white;
+  border: 1px solid #555;
+  border-radius: 7px;
+  font-size: 15px;
+}
+
+.login-button {
+  width: 100%;
+  margin-top: 25px;
+  background: orange;
+  color: black;
+  padding: 14px;
+  border: none;
+  border-radius: 7px;
+  font-weight: bold;
+}
+
+.login-box a {
+  display: inline-block;
+  color: orange;
+  margin-top: 20px;
+  text-decoration: none;
+}
+
+/* AK GAMING ARENA MODERATOR LOGIN */
+
+.login-page {
+  min-height: 100vh;
+  margin: 0;
+  padding: 20px;
+  box-sizing: border-box;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #080808;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+.login-box {
+  width: 100%;
+  max-width: 380px;
+  padding: 25px 20px;
+  box-sizing: border-box;
+  background: #1b1b1b;
+  border: 1px solid orange;
+  border-radius: 15px;
+  text-align: center;
+}
+
+.login-box h1 {
+  color: orange;
+  font-size: 23px;
+}
+
+.login-box h2 {
+  font-size: 20px;
+}
+
+.login-box p {
+  color: #aaa;
+}
+
+.login-box label {
+  display: block;
+  text-align: left;
+  margin: 18px 0 8px;
+}
+
+.login-box input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 14px;
+  background: #292929;
+  color: white;
+  border: 1px solid #555;
+  border-radius: 7px;
+  font-size: 16px;
+}
+
+.login-button {
+  width: 100%;
+  margin-top: 25px;
+  padding: 14px;
+  background: orange;
+  color: black;
+  border: none;
+  border-radius: 7px;
+  font-weight: bold;
+}
+
+.login-box a {
+  display: inline-block;
+  color: orange;
+  margin-top: 20px;
+  text-decoration: none;
+}
+#room input,
+#room select {
+  width: 100%;
+  display: block;
+  box-sizing: border-box;
+  padding: 16px;
+  margin: 15px 0;
+  background: #292929;
+  color: white;
+  border: 2px solid #555;
+  border-radius: 10px;
+  font-size: 17px;
+  min-height: 55px;
+}
+
+#room input[type="date"],
+#room input[type="time"] {
+  color-scheme: dark;
+}
+
+#room label {
+  display: block;
+  color: orange;
+  margin-top: 15px;
+  font-size: 15px;
+}
+/* ROOM DETAILS DESIGN FIX */
+
+#room label {
+  display: block;
+  width: 100%;
+  color: orange;
+  margin: 18px 0 8px;
+  font-size: 16px;
+}
+
+#room select {
+  display: block;
+  width: 100%;
+  min-height: 55px;
+  padding: 14px;
+  background: #292929;
+  color: white;
+  border: 2px solid #555;
+  border-radius: 10px;
+  font-size: 17px;
+  box-sizing: border-box;
+}
+
+#room input {
+  width: 100%;
+  box-sizing: border-box;
+}

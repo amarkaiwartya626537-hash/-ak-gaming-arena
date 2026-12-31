@@ -1,0 +1,134 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>AK GAMING ARENA - Moderator</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #080808;
+  color: white;
+  font-family: Arial, sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.login-box {
+  width: 100%;
+  max-width: 380px;
+  background: #1b1b1b;
+  border: 2px solid orange;
+  border-radius: 15px;
+  padding: 30px 22px;
+  text-align: center;
+}
+
+h1 {
+  color: orange;
+  font-size: 25px;
+}
+
+h2 {
+  font-size: 20px;
+}
+
+.subtitle {
+  color: #aaa;
+  margin-bottom: 25px;
+}
+
+label {
+  display: block;
+  text-align: left;
+  margin: 15px 0 8px;
+}
+
+input {
+  width: 100%;
+  padding: 14px;
+  background: #292929;
+  color: white;
+  border: 1px solid #555;
+  border-radius: 7px;
+  font-size: 16px;
+}
+
+button {
+  width: 100%;
+  margin-top: 22px;
+  padding: 14px;
+  background: orange;
+  color: black;
+  border: none;
+  border-radius: 7px;
+  font-weight: bold;
+  font-size: 16px;
+}
+
+#message {
+  color: orange;
+  font-size: 14px;
+}
+
+a {
+  display: inline-block;
+  color: orange;
+  margin-top: 20px;
+  text-decoration: none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="login-box">
+
+<h1>⚔ AK GAMING ARENA</h1>
+
+<h2>MODERATOR LOGIN</h2>
+
+<p class="subtitle">Authorized Access Only</p>
+
+<form id="loginForm">
+
+<label>Username</label>
+<input type="text" id="username"
+placeholder="Enter username" required>
+
+<label>Password</label>
+<input type="password" id="password"
+placeholder="Enter password" required>
+
+<button type="submit">LOGIN</button>
+
+<p id="message"></p>
+
+</form>
+
+<a href="index.html">← Back to Home</a>
+
+</div>
+
+<script>
+document.getElementById("loginForm")
+.addEventListener("submit", function(e) {
+  e.preventDefault();
+  document.getElementById("message").textContent =
+    "Secure authentication is not connected yet.";
+});
+</script>
+
+</body>
+</html>
+

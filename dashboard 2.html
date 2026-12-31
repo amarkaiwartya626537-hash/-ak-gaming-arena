@@ -1,0 +1,822 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AK GAMING ARENA - Dashboard</title>
+
+.section {
+  display: none;
+}
+
+.section.active {
+  display: block;
+}<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #090909;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  background: #1b1b1b;
+  border-bottom: 2px solid orange;
+  padding: 20px 15px;
+  text-align: center;
+}
+
+header h1 {
+  color: orange;
+  font-size: 23px;
+}
+
+.container {
+  padding: 20px;
+  max-width: 700px;
+  margin: auto;
+}
+
+.welcome {
+  color: orange;
+  font-size: 22px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 25px 0;
+}
+
+.stat-card {
+  background: #202020;
+  border: 1px solid #444;
+  padding: 20px 10px;
+  border-radius: 12px;
+  text-align: center;
+}
+
+.stat-card h2 {
+  color: orange;
+  font-size: 27px;
+}
+
+.stat-card p {
+  color: #bbb;
+  font-size: 13px;
+}
+
+.menu {
+  display: grid;
+  gap: 13px;
+}
+
+.menu button {
+  background: #202020;
+  color: white;
+  border: 1px solid orange;
+  border-radius: 9px;
+  padding: 17px;
+  text-align: left;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.menu button:active {
+  background: #393020;
+}
+
+.section {
+  display: none;
+  margin-top: 25px;
+  padding: 20px;
+  background: #1b1b1b;
+  border-radius: 12px;
+  border: 1px solid #444;
+}
+
+.section.active {
+  display: block;
+}
+
+.section input,
+.section select {
+  width: 100%;
+  padding: 13px;
+  margin: 10px 0;
+  background: #292929;
+  border: 1px solid #555;
+  border-radius: 7px;
+  color: white;
+  font-size: 15px;
+}
+
+.action {
+  background: orange;
+  color: black;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 7px;
+  font-weight: bold;
+  margin-top: 10px;
+}
+
+#tournamentList {
+  margin-top: 15px;
+}
+
+.tournament-item {
+  padding: 12px;
+  background: #292929;
+  border-left: 3px solid orange;
+  margin: 10px 0;
+}
+
+.logout {
+  width: 100%;
+  background: #b52b2b;
+  color: white;
+  border: none;
+  padding: 15px;
+  border-radius: 8px;
+  margin-top: 30px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>⚔ AK GAMING ARENA</h1>
+  <p>MODERATOR CONTROL PANEL</p>
+</header>
+
+<div class="container">
+
+  <h2 class="welcome">Welcome, Moderator!</h2>
+  <p>Manage your gaming tournaments here.</p>
+
+  <div class="stats">
+
+    <div class="stat-card">
+      <h2 id="totalTournaments">0</h2>
+      <p>Total Tournaments</p>
+    </div>
+
+    <div class="stat-card">
+      <h2>0</h2>
+      <p>Registered Players</p>
+    </div>
+
+    <div class="stat-card">
+      <h2>0</h2>
+      <p>Pending Payments</p>
+    </div>
+
+    <div class="stat-card">
+      <h2>0</h2>
+      <p>Completed Matches</p>
+    </div>
+
+  </div>
+
+  <h3>MANAGEMENT MENU</h3>
+
+  <div class="menu">
+    <button onclick="showSection('create')">
+      🎮 Create Tournament
+    </button>
+
+    <button onclick="showSection('players')">
+  👥 Manage Players
+</button>
+    <button onclick="showSection('payments')">
+  💳 Payment Management
+</button>
+      
+  
+<section id="payments" class="section">
+
+  <h2>💳 Payment Management</h2>
+
+  <p>Manage tournament player payments.</p>
+
+  <div id="paymentList"></div>
+
+</section>
+
+    
+
+    <button onclick="showSection('room')">
+      🔑 Room Details
+    </button>
+
+    <button onclick="showSection('results')">
+  🏆 Match Results
+</button>
+
+<button onclick="showSection('leaderboard')">
+  🏆 Leaderboard
+</button>
+
+<button onclick="showSection('history')">
+  📜 Tournament History
+</button>
+  </div>
+
+  <section id="create" class="section">
+    <h2>Create Tournament</h2>
+
+    <input id="tName" placeholder="Tournament Name">
+    <input id="tFee" type="number" placeholder="Entry Fee (₹)">
+    <input id="tPrize" type="number" placeholder="Prize Pool (₹)">
+
+    <button class="action" onclick="createTournament()">
+      Create
+    </button>
+
+    <div id="tournamentList"></div>
+  </section>
+
+<section id="players" class="section">
+  <h2>👥 Player Applications</h2>
+  <p>Review and approve player registrations.</p>
+
+  <div id="playerList">
+    No registrations yet.
+  </div>
+</section>
+
+  
+    
+  
+
+  
+<section id="payments" class="section">
+
+  <h2>💳 Payment Management</h2>
+
+  <p>Manage and verify player payments.</p>
+
+  <div id="paymentList"></div>
+
+</section>
+
+
+  <section id="room" class="section">
+    <h2>🔑 Room Details</h2>
+    <p>Enter match-room information here. Publish it when the room is ready.</p>
+
+    <label for="roomTournament">Tournament name</label>
+    <input id="roomTournament" placeholder="e.g. ERANGLE PRO LEAGUE">
+
+    <label for="roomId">Room ID</label>
+    <input id="roomId" placeholder="Enter Room ID">
+
+    <label for="roomPassword">Room password</label>
+    <input id="roomPassword" type="text" placeholder="Enter Room Password">
+
+    <label for="roomMap">Map</label>
+    <select id="roomMap">
+      <option value="Erangel">Erangel</option>
+      <option value="Miramar">Miramar</option>
+      <option value="Sanhok">Sanhok</option>
+      <option value="Livik">Livik</option>
+      <option value="Other">Other</option>
+    </select>
+
+    <label for="roomDate">Match date</label>
+    <input id="roomDate" type="date">
+
+    <label for="roomTime">Match time</label>
+    <input id="roomTime" type="time">
+
+    <button class="action" onclick="publishRoom()">PUBLISH ROOM</button>
+    <button class="action" style="background:#b52b2b;color:white;margin-left:6px" onclick="hideRoom()">HIDE ROOM</button>
+
+    <div id="roomStatus" class="tournament-item" aria-live="polite">
+      Room details have not been published.
+    </div>
+  </section>
+
+  <section id="results" class="section">
+    <h2>Match Results</h2>
+    <p><input type="text" id="resultTournament" placeholder="Tournament Name">
+<input type="number" id="matchNumber" placeholder="Match Number">
+<input type="text" id="playerName" placeholder="Player / Team Name">
+<input type="number" id="playerPosition" placeholder="Position">
+<input type="number" id="playerKills" placeholder="Kills">
+<input type="number" id="playerPoints" placeholder="Total Points">
+<button onclick="publishResult()">PUBLISH RESULT</button>
+<div id="resultsList"></div>.</p>
+  </section>
+
+  <section id="leaderboard" class="section">
+  <h2>🏆 AK GAMING ARENA LEADERBOARD</h2>
+
+  <table style="width:100%; color:white; border-collapse:collapse;">
+    <tr>
+      <th>Rank</th>
+      <th>Player</th>
+      <th>Kills</th>
+      <th>Points</th>
+    </tr>
+  </table>
+
+  <div id="leaderboardList"></div>
+</section>
+
+<section id="history" class="section">
+  <h2>📜 TOURNAMENT HISTORY</h2>
+
+  <p>Previously completed tournaments and their results.</p>
+
+  <div id="historyList">
+    No tournament history available yet.
+  </div>
+</section>
+  <button class="logout" onclick="logout()">
+    LOGOUT
+  </button>
+
+</div>
+
+<script>
+
+function showSection(id) {
+  document.querySelectorAll(".section").forEach(
+    section => section.classList.remove("active")
+  );
+
+  document.getElementById(id).classList.add("active");
+
+  if (id === "players") {
+    renderPlayers();
+  }
+
+  if (id === "payments") {
+    loadPayments();
+  }
+
+  if (id === "leaderboard") {
+    displayLeaderboard();
+  }
+
+  if (id === "history") {
+    displayHistory();
+  }
+
+  if (id === "results") {
+    displayResults();
+  }
+}
+  function displayHistory() {
+  const results = JSON.parse(
+    localStorage.getItem("akMatchResults") || "[]"
+  );
+
+  const list = document.getElementById("historyList");
+  list.innerHTML = "";
+
+  if (results.length === 0) {
+    list.textContent = "No tournament history available yet.";
+    return;
+  }
+
+  const tournaments = {};
+
+  results.forEach(result => {
+    const name = result.tournament || "Unnamed Tournament";
+
+    if (!tournaments[name]) {
+      tournaments[name] = [];
+    }
+
+    tournaments[name].push(result);
+  });
+
+  Object.keys(tournaments).forEach(name => {
+    const section = document.createElement("div");
+    section.style.cssText =
+      "border:1px solid gold;padding:12px;margin:10px 0;border-radius:8px;";
+
+    const heading = document.createElement("h3");
+    heading.textContent = name;
+    section.appendChild(heading);
+
+    tournaments[name].forEach(result => {
+      const row = document.createElement("p");
+      row.textContent =
+        "Match " + result.match +
+        " | Player: " + result.player +
+        " | Position: " + result.position +
+        " | Kills: " + result.kills +
+        " | Points: " + result.points;
+
+      section.appendChild(row);
+    });
+
+    list.appendChild(section);
+  });
+}
+function renderPlayers() {
+  const list = document.getElementById("playerList");
+
+  const players = JSON.parse(
+    localStorage.getItem("akPlayers") || "[]"
+  );
+
+  list.replaceChildren();
+
+  if (players.length === 0) {
+    list.textContent = "No registrations yet.";
+    return;
+  }
+
+  players.forEach(player => {
+    const card = document.createElement("div");
+    card.className = "tournament-item";
+
+    const name = document.createElement("h3");
+    name.textContent = player.name;
+
+    const details = document.createElement("p");
+    details.textContent =
+      "IGN: " + player.ign +
+      " | Game ID: " + player.gameId;
+
+    const tournament = document.createElement("p");
+    tournament.textContent =
+      "Tournament: " + player.tournament;
+
+    const status = document.createElement("p");
+    status.textContent = "Status: " + player.status;
+
+    card.append(name, details, tournament, status);
+
+    if (player.status === "Pending") {
+      const approve = document.createElement("button");
+      approve.className = "action";
+      approve.textContent = "Approve";
+
+      approve.onclick = () => updatePlayer(player.id, "Approved");
+
+      const reject = document.createElement("button");
+      reject.className = "action";
+      reject.textContent = "Reject";
+      reject.style.marginLeft = "8px";
+
+      reject.onclick = () => updatePlayer(player.id, "Rejected");
+
+      card.append(approve, reject);
+    }
+
+    list.appendChild(card);
+  });
+}
+
+function updatePlayer(id, newStatus) {
+  const players = JSON.parse(
+    localStorage.getItem("akPlayers") || "[]"
+  );
+
+  const player = players.find(p => p.id === id);
+
+  if (!player || player.status !== "Pending") return;
+
+  player.status = newStatus;
+
+  localStorage.setItem("akPlayers", JSON.stringify(players));
+
+  renderPlayers();
+}
+
+
+let count = 0;
+
+function createTournament() {
+  const name = document.getElementById("tName").value.trim();
+  const fee = document.getElementById("tFee").value;
+  const prize = document.getElementById("tPrize").value;
+
+  if (!name || fee === "" || prize === "") {
+    alert("Please fill all tournament details.");
+    return;
+  }
+
+  const item = document.createElement("div");
+  item.className = "tournament-item";
+
+  const title = document.createElement("strong");
+  title.textContent = name;
+
+  const details = document.createElement("p");
+  details.textContent = "Entry Fee: ₹" + fee +
+    " | Prize Pool: ₹" + prize;
+
+  item.append(title, details);
+
+  document.getElementById("tournamentList").appendChild(item);
+
+  count++;
+  document.getElementById("totalTournaments").textContent = count;
+
+  document.getElementById("tName").value = "";
+  document.getElementById("tFee").value = "";
+  document.getElementById("tPrize").value = "";
+}
+
+function getRoomDetails() {
+  return JSON.parse(localStorage.getItem("akRoomDetails") || "null");
+}
+
+function renderRoomStatus() {
+  const room = getRoomDetails();
+  const status = document.getElementById("roomStatus");
+  if (!status) return;
+
+  if (!room || !room.published) {
+    status.textContent = "Room details are currently hidden.";
+    return;
+  }
+
+  status.textContent =
+    "PUBLISHED — " + room.tournament +
+    " | Map: " + room.map +
+    " | Match: " + room.date + " at " + room.time;
+}
+
+function publishRoom() {
+  const room = {
+    tournament: document.getElementById("roomTournament").value.trim(),
+    roomId: document.getElementById("roomId").value.trim(),
+    password: document.getElementById("roomPassword").value.trim(),
+    map: document.getElementById("roomMap").value,
+    date: document.getElementById("roomDate").value,
+    time: document.getElementById("roomTime").value,
+    published: true
+  };
+
+  if (!room.tournament || !room.roomId || !room.password || !room.date || !room.time) {
+    alert("Please fill in the tournament, Room ID, password, match date and time.");
+    return;
+  }
+
+  localStorage.setItem("akRoomDetails", JSON.stringify(room));
+  renderRoomStatus();
+  alert("Room details saved and marked as published on this device.");
+}
+
+function hideRoom() {
+  const room = getRoomDetails();
+  if (!room) {
+    alert("There are no room details to hide.");
+    return;
+  }
+
+  room.published = false;
+  localStorage.setItem("akRoomDetails", JSON.stringify(room));
+  renderRoomStatus();
+  alert("Room details are now hidden on this device.");
+}
+
+function logout() {
+  window.location.href = "login.html";
+}
+</script>
+
+ 
+<script>
+function loadPayments() {
+
+  const players = JSON.parse(
+    localStorage.getItem("akPlayers") || "[]"
+  );
+
+  const paymentList = document.getElementById("paymentList");
+
+  paymentList.replaceChildren();
+
+  if (players.length === 0) {
+    paymentList.textContent = "No registered players found.";
+    return;
+  }
+
+  players.forEach((player, index) => {
+
+    const card = document.createElement("div");
+    card.style.cssText =
+      "background:#292929;padding:20px;margin:15px 0;border-left:5px solid orange;border-radius:8px;";
+
+    const heading = document.createElement("h3");
+    heading.textContent = player.name;
+
+    const game = document.createElement("p");
+    game.textContent = "Game ID: " + player.gameId;
+
+    const tournament = document.createElement("p");
+    tournament.textContent = "Tournament: " + player.tournament;
+
+    const payment = player.paymentStatus || "Unpaid";
+
+    const status = document.createElement("h3");
+    status.textContent = "Payment: " + payment;
+    status.style.color =
+      payment === "Paid" ? "#39d98a" : "orange";
+
+    const transaction = document.createElement("input");
+    transaction.type = "text";
+    transaction.placeholder = "Enter transaction ID";
+    transaction.value = player.transactionId || "";
+    transaction.style.cssText =
+      "width:100%;padding:12px;box-sizing:border-box;margin:10px 0;background:#333;color:white;border:1px solid #666;border-radius:6px;";
+
+    const paidButton = document.createElement("button");
+    paidButton.textContent = "MARK AS PAID";
+
+    paidButton.style.cssText =
+      "padding:12px;background:orange;color:black;border:0;border-radius:6px;margin:5px;";
+
+    paidButton.onclick = function() {
+
+      const transactionId = transaction.value.trim();
+
+      if (!transactionId) {
+        alert("Please enter the transaction ID first.");
+        return;
+      }
+
+      const updated = JSON.parse(
+        localStorage.getItem("akPlayers") || "[]"
+      );
+
+      updated[index].paymentStatus = "Paid";
+      updated[index].transactionId = transactionId;
+
+      localStorage.setItem(
+        "akPlayers",
+        JSON.stringify(updated)
+      );
+
+      alert("Payment marked as paid!");
+      loadPayments();
+    };
+
+    const unpaidButton = document.createElement("button");
+    unpaidButton.textContent = "MARK UNPAID";
+
+    unpaidButton.style.cssText =
+      "padding:12px;background:#b52b2b;color:white;border:0;border-radius:6px;margin:5px;";
+
+    unpaidButton.onclick = function() {
+
+      const updated = JSON.parse(
+        localStorage.getItem("akPlayers") || "[]"
+      );
+
+      updated[index].paymentStatus = "Unpaid";
+
+      localStorage.setItem(
+        "akPlayers",
+        JSON.stringify(updated)
+      );
+
+      alert("Payment marked as unpaid!");
+      loadPayments();
+    };
+
+    card.append(
+      heading,
+      game,
+      tournament,
+      status,
+      transaction,
+      paidButton,
+      unpaidButton
+    );
+
+    paymentList.appendChild(card);
+
+  });
+}
+
+loadPayments();
+function publishResult() {
+  const tournament = document.getElementById("resultTournament").value.trim();
+  const match = document.getElementById("matchNumber").value;
+  const player = document.getElementById("playerName").value.trim();
+  const position = document.getElementById("playerPosition").value;
+  const kills = document.getElementById("playerKills").value;
+  const points = document.getElementById("playerPoints").value;
+
+  if (!tournament || !match || !player || !position || !kills || !points) {
+    alert("Please fill all fields!");
+    return;
+  }
+
+  const results = JSON.parse(localStorage.getItem("akMatchResults") || "[]");
+
+  results.push({ tournament, match, player, position, kills, points });
+
+  localStorage.setItem("akMatchResults", JSON.stringify(results));
+
+  displayResults();
+  alert("Match result published successfully!");
+
+  document.getElementById("resultTournament").value = "";
+  document.getElementById("matchNumber").value = "";
+  document.getElementById("playerName").value = "";
+  document.getElementById("playerPosition").value = "";
+  document.getElementById("playerKills").value = "";
+  document.getElementById("playerPoints").value = "";
+}
+
+function displayResults() {
+  const results = JSON.parse(localStorage.getItem("akMatchResults") || "[]");
+  const list = document.getElementById("resultsList");
+
+  if (!list) return;
+
+  list.innerHTML = "";
+
+  results.forEach((result, index) => {
+    const item = document.createElement("div");
+    item.style.cssText = "border:1px solid #999;padding:10px;margin:10px 0;";
+
+    item.innerHTML = `
+      <h3>${result.tournament}</h3>
+      <p>Match: ${result.match}</p>
+      <p>Player: ${result.player}</p>
+      <p>Position: ${result.position}</p>
+      <p>Kills: ${result.kills}</p>
+      <p>Points: ${result.points}</p>
+      <button onclick="deleteResult(${index})">DELETE</button>
+    `;
+
+    list.appendChild(item);
+  });
+}
+
+function deleteResult(index) {
+  const results = JSON.parse(localStorage.getItem("akMatchResults") || "[]");
+  results.splice(index, 1);
+  localStorage.setItem("akMatchResults", JSON.stringify(results));
+  displayResults();
+}
+function displayLeaderboard() {
+  const results = JSON.parse(
+    localStorage.getItem("akMatchResults") || "[]"
+  );
+
+  const list = document.getElementById("leaderboardList");
+  list.innerHTML = "";
+
+  if (results.length === 0) {
+    list.textContent = "No match results available yet.";
+    return;
+  }
+
+  const players = {};
+
+  results.forEach(result => {
+    const name = result.player;
+
+    if (!players[name]) {
+      players[name] = {
+        name: name,
+        kills: 0,
+        points: 0
+      };
+    }
+
+    players[name].kills += Number(result.kills) || 0;
+    players[name].points += Number(result.points) || 0;
+  });
+
+  const ranking = Object.values(players).sort(
+    (a, b) => b.points - a.points || b.kills - a.kills
+  );
+
+  ranking.forEach((player, index) => {
+    const item = document.createElement("div");
+
+    item.style.cssText =
+      "padding:12px;margin:10px 0;border:1px solid gold;border-radius:8px;";
+
+    item.textContent =
+      (index + 1) + ". " + player.name +
+      " | Kills: " + player.kills +
+      " | Points: " + player.points;
+
+    list.appendChild(item);
+  });
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,220 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AK GAMING ARENA - Player Registration</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 20px;
+  min-height: 100vh;
+  background: #080808;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+.container {
+  max-width: 450px;
+  margin: 25px auto;
+  padding: 25px 20px;
+  background: #1b1b1b;
+  border: 2px solid orange;
+  border-radius: 15px;
+}
+
+h1 {
+  color: orange;
+  text-align: center;
+  font-size: 24px;
+}
+
+h2 {
+  text-align: center;
+  font-size: 19px;
+}
+
+.subtitle {
+  color: #aaa;
+  text-align: center;
+}
+
+label {
+  display: block;
+  margin: 18px 0 8px;
+}
+
+input, select {
+  width: 100%;
+  padding: 14px;
+  background: #292929;
+  color: white;
+  border: 1px solid #555;
+  border-radius: 7px;
+  font-size: 15px;
+}
+
+button {
+  width: 100%;
+  padding: 15px;
+  margin-top: 25px;
+  background: orange;
+  color: black;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+#message {
+  text-align: center;
+  color: orange;
+  line-height: 1.5;
+}
+
+.back {
+  display: block;
+  text-align: center;
+  color: orange;
+  margin-top: 20px;
+  text-decoration: none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>⚔ AK GAMING ARENA</h1>
+<h2>PLAYER REGISTRATION</h2>
+<p class="subtitle">Register for your next battle!</p>
+
+<form id="registrationForm">
+
+<label>Player Full Name</label>
+<input id="playerName"
+type="text"
+placeholder="Enter your name"
+required maxlength="60">
+
+<label>In-Game Name (IGN)</label>
+<input id="ign"
+type="text"
+placeholder="Enter PUBG/BGMI name"
+required maxlength="30">
+
+<label>Character ID</label>
+<input id="gameId"
+type="text"
+placeholder="Enter your game ID"
+required maxlength="30">
+
+<label>WhatsApp Number</label>
+<input id="phone"
+type="tel"
+placeholder="Enter 10-digit mobile number"
+pattern="[0-9]{10}"
+maxlength="10"
+required>
+
+<label>Select Tournament</label>
+<select id="tournament" required>
+<option value="">Choose Tournament</option>
+<option value="ERANGLE PRO LEAGUE">
+ERANGLE PRO LEAGUE
+</option>
+<option value="DAILY BATTLE">
+DAILY BATTLE
+</option>
+</select>
+
+<label>Team Name (Optional)</label>
+<input id="team"
+type="text"
+placeholder="Enter team name"
+maxlength="40">
+
+<button type="submit">
+SUBMIT REGISTRATION
+</button>
+
+<p id="message" role="status"></p>
+
+</form>
+
+<a class="back" href="index.html">
+← Back to Home
+</a>
+
+</div>
+
+<script>
+
+const form = document.getElementById("registrationForm");
+
+form.addEventListener("submit", function(event) {
+
+event.preventDefault();
+
+const player = {
+id: Date.now().toString(),
+
+name: document.getElementById("playerName").value.trim(),
+
+ign: document.getElementById("ign").value.trim(),
+
+gameId: document.getElementById("gameId").value.trim(),
+
+phone: document.getElementById("phone").value.trim(),
+
+tournament: document.getElementById("tournament").value,
+
+team: document.getElementById("team").value.trim(),
+
+status: "Pending"
+};
+
+if (!/^[0-9]{10}$/.test(player.phone)) {
+document.getElementById("message").textContent =
+"Enter a valid 10-digit mobile number.";
+return;
+}
+
+try {
+
+const players = JSON.parse(
+localStorage.getItem("akPlayers") || "[]"
+);
+
+players.push(player);
+
+localStorage.setItem(
+"akPlayers",
+JSON.stringify(players)
+);
+
+form.reset();
+
+document.getElementById("message").textContent =
+"Registration submitted! Waiting for moderator approval.";
+
+} catch (error) {
+
+document.getElementById("message").textContent =
+"Could not save registration. Please try again.";
+
+}
+
+});
+
+</script>
+
+</body>
+</html>

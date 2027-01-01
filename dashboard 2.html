@@ -449,6 +449,7 @@ function renderPlayers() {
     addText(card, "p", "IGN: " + safeText(p.ign));
     addText(card, "p", "Game ID: " + safeText(p.gameId));
     addText(card, "p", "Phone: " + safeText(p.phone));
+    addText(card, "p", "UPI Transaction ID: " + safeText(p.transactionId || "Not submitted"));
     addText(card, "p", "Tournament: " + safeText(p.tournament));
     addText(card, "p", "Team: " + safeText(p.team));
     addText(card, "p", "Status: " + safeText(p.status || "Pending"));

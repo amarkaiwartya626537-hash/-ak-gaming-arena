@@ -185,6 +185,13 @@ maxlength="40">
   </p>
 
 </div>
+  <label>UPI Transaction ID (UTR)</label>
+<input
+  id="transactionId"
+  type="text"
+  placeholder="Enter your payment transaction ID"
+  maxlength="50"
+  required>
 <button type="submit">
 SUBMIT REGISTRATION
 </button>
@@ -232,6 +239,7 @@ form.addEventListener("submit", async function(event) {
     ign: document.getElementById("ign").value.trim(),
     gameId: document.getElementById("gameId").value.trim(),
     phone: document.getElementById("phone").value.trim(),
+    transactionId: document.getElementById("transactionId").value.trim(),
     tournament: document.getElementById("tournament").value,
     team: document.getElementById("team").value.trim(),
     status: "Pending",

@@ -262,6 +262,7 @@ button:disabled { opacity: .6; }
 </div>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 
 <script>
@@ -276,6 +277,13 @@ const firebaseConfig = {
 };
 
 firebase.initializeApp(firebaseConfig);
+const auth = firebase.auth();
+
+auth.onAuthStateChanged(function(user) {
+  if (!user) {
+    window.location.replace("login.html");
+  }
+});  
 const db = firebase.database();
 
 let players = {};
@@ -321,7 +329,7 @@ function addText(parent, tag, value) {
   return el;
 }
 
-// Live Firebase listeners
+function startDatabaseListeners() {// Live Firebase listeners
 
 db.ref("players").on("value", snapshot => {
   players = snapshot.val() || {};
@@ -349,7 +357,7 @@ db.ref("roomDetails").on("value", snapshot => {
   renderRoomStatus();
 }, showError);
 
-db.ref(".info/connected").on("value", snapshot => {
+db.ref(".info/connected").on}("value", snapshot => {
   if (snapshot.val()) {
     statusBox.textContent = "🟢 Connected to Firebase";
     statusBox.style.color = "#39d98a";

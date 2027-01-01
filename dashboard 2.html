@@ -371,8 +371,10 @@ db.ref(".info/connected").on("value", snapshot => {
   } else {
     statusBox.textContent = "🔴 Firebase disconnected";
     statusBox.style.color = "#ff6666";
-  }
+    }
 });
+
+}
 
 function renderStats() {
   document.getElementById("totalPlayers").textContent =

@@ -364,7 +364,7 @@ db.ref("roomDetails").on("value", snapshot => {
   renderRoomStatus();
 }, showError);
 
-db.ref(".info/connected").on}("value", snapshot => {
+db.ref(".info/connected").on("value", snapshot => {
   if (snapshot.val()) {
     statusBox.textContent = "🟢 Connected to Firebase";
     statusBox.style.color = "#39d98a";

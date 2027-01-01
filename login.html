@@ -2,132 +2,159 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AK GAMING ARENA - Admin Login</title>
 
-<title>AK GAMING ARENA - Moderator</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
 
-<style>
-* {
-  box-sizing: border-box;
-}
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #090909;
+      color: white;
+      font-family: Arial, sans-serif;
+      padding: 20px;
+    }
 
-body {
-  margin: 0;
-  min-height: 100vh;
-  background: #080808;
-  color: white;
-  font-family: Arial, sans-serif;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
-}
+    .login-box {
+      width: 100%;
+      max-width: 380px;
+      background: #171717;
+      padding: 30px 24px;
+      border-radius: 14px;
+      border: 1px solid #333;
+      text-align: center;
+    }
 
-.login-box {
-  width: 100%;
-  max-width: 380px;
-  background: #1b1b1b;
-  border: 2px solid orange;
-  border-radius: 15px;
-  padding: 30px 22px;
-  text-align: center;
-}
+    h1 {
+      color: #ffb000;
+      font-size: 25px;
+      margin-bottom: 8px;
+    }
 
-h1 {
-  color: orange;
-  font-size: 25px;
-}
+    p {
+      color: #aaa;
+      font-size: 14px;
+      margin-bottom: 25px;
+    }
 
-h2 {
-  font-size: 20px;
-}
+    input {
+      width: 100%;
+      padding: 14px;
+      margin: 9px 0;
+      border: 1px solid #444;
+      border-radius: 8px;
+      background: #252525;
+      color: white;
+      font-size: 15px;
+    }
 
-.subtitle {
-  color: #aaa;
-  margin-bottom: 25px;
-}
+    button {
+      width: 100%;
+      padding: 14px;
+      margin-top: 15px;
+      background: #ffb000;
+      color: black;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+    }
 
-label {
-  display: block;
-  text-align: left;
-  margin: 15px 0 8px;
-}
-
-input {
-  width: 100%;
-  padding: 14px;
-  background: #292929;
-  color: white;
-  border: 1px solid #555;
-  border-radius: 7px;
-  font-size: 16px;
-}
-
-button {
-  width: 100%;
-  margin-top: 22px;
-  padding: 14px;
-  background: orange;
-  color: black;
-  border: none;
-  border-radius: 7px;
-  font-weight: bold;
-  font-size: 16px;
-}
-
-#message {
-  color: orange;
-  font-size: 14px;
-}
-
-a {
-  display: inline-block;
-  color: orange;
-  margin-top: 20px;
-  text-decoration: none;
-}
-</style>
+    #message {
+      margin-top: 15px;
+      color: #ff7777;
+      font-size: 14px;
+    }
+  </style>
 </head>
 
 <body>
 
-<div class="login-box">
+  <div class="login-box">
+    <h1>AK GAMING ARENA</h1>
+    <p>Admin Dashboard Login</p>
 
-<h1>⚔ AK GAMING ARENA</h1>
+    <form id="loginForm">
+      <input
+        type="email"
+        id="email"
+        placeholder="Admin Email"
+        autocomplete="username"
+        required
+      >
 
-<h2>MODERATOR LOGIN</h2>
+      <input
+        type="password"
+        id="password"
+        placeholder="Password"
+        autocomplete="current-password"
+        required
+      >
 
-<p class="subtitle">Authorized Access Only</p>
+      <button type="submit" id="loginButton">
+        LOGIN
+      </button>
+    </form>
 
-<form id="loginForm">
+    <div id="message"></div>
+  </div>
 
-<label>Username</label>
-<input type="text" id="username"
-placeholder="Enter username" required>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 
-<label>Password</label>
-<input type="password" id="password"
-placeholder="Enter password" required>
+  <script>
+    const firebaseConfig = {
+      apiKey: "AIzaSyAOflog_myFgLUuimJE-EQ4izvwhsRvszI",
+      authDomain: "ak-gaming-arena.firebaseapp.com",
+      databaseURL: "https://ak-gaming-arena-default-rtdb.asia-southeast1.firebasedatabase.app",
+      projectId: "ak-gaming-arena",
+      storageBucket: "ak-gaming-arena.firebasestorage.app",
+      messagingSenderId: "521400801518",
+      appId: "1:521400801518:web:2f2b3705cf8fb0ddbd7bff",
+      measurementId: "G-BTMQ21Y98K"
+    };
 
-<button type="submit">LOGIN</button>
+    firebase.initializeApp(firebaseConfig);
 
-<p id="message"></p>
+    const auth = firebase.auth();
 
-</form>
+    auth.onAuthStateChanged(function(user) {
+      if (user) {
+        window.location.replace("dashboard%202.html");
+      }
+    });
 
-<a href="index.html">← Back to Home</a>
+    document.getElementById("loginForm").addEventListener("submit", async function(event) {
+      event.preventDefault();
 
-</div>
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value;
+      const message = document.getElementById("message");
+      const button = document.getElementById("loginButton");
 
-<script>
-document.getElementById("loginForm")
-.addEventListener("submit", function(e) {
-  e.preventDefault();
-  document.getElementById("message").textContent =
-    "Secure authentication is not connected yet.";
-});
-</script>
+      button.disabled = true;
+      button.textContent = "PLEASE WAIT...";
+      message.textContent = "";
+
+      try {
+        await auth.signInWithEmailAndPassword(email, password);
+        window.location.replace("dashboard%202.html");
+      } catch (error) {
+        message.textContent = "Login failed: " + error.message;
+        button.disabled = false;
+        button.textContent = "LOGIN";
+      }
+    });
+  </script>
 
 </body>
 </html>

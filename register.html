@@ -140,7 +140,51 @@ DAILY BATTLE
 type="text"
 placeholder="Enter team name"
 maxlength="40">
+<div style="
+  margin-top:25px;
+  padding:18px;
+  background:#292929;
+  border:1px solid orange;
+  border-radius:10px;
+  text-align:center;
+">
 
+  <h2 style="color:orange;">💳 Tournament Entry Fee</h2>
+
+  <h1 style="color:white;">₹30</h1>
+
+  <p style="color:#ccc;">Pay using PhonePe, Google Pay or any UPI app.</p>
+
+  <p style="color:orange;font-weight:bold;">
+    UPI ID
+  </p>
+
+  <p style="color:white;font-size:17px;">
+    6265371093@ybl
+  </p>
+
+  <button
+    type="button"
+    onclick="navigator.clipboard.writeText('6265371093@ybl').then(() => alert('UPI ID copied!')).catch(() => alert('Please copy the UPI ID manually.'))"
+    style="
+      margin-top:5px;
+      background:#ffb000;
+      padding:12px;
+      border-radius:7px;
+      font-weight:bold;
+    ">
+    COPY UPI ID
+  </button>
+
+  <p style="color:#aaa;font-size:12px;">
+    After payment, keep your transaction ID for verification.
+  </p>
+
+  <p style="color:orange;font-size:12px;">
+    QR code coming soon.
+  </p>
+
+</div>
 <button type="submit">
 SUBMIT REGISTRATION
 </button>

@@ -285,7 +285,14 @@ auth.onAuthStateChanged(function(user) {
   }
 });  
 const db = firebase.database();
+auth.onAuthStateChanged(function(user) {
+  if (!user) {
+    window.location.replace("login.html");
+    return;
+  }
 
+  startDatabaseListeners();
+});
 let players = {};
 let tournaments = {};
 let results = {};
@@ -744,7 +751,9 @@ function displayHistory() {
 }
 
 function logout() {
-  window.location.href = "login.html";
+  auth.signOut().then(() => {
+    window.location.replace("login.html");
+  });
 }
 </script>
 </body>

@@ -155,65 +155,6 @@ SUBMIT REGISTRATION
 
 </div>
 
-<script>
-
-const form = document.getElementById("registrationForm");
-
-form.addEventListener("submit", function(event) {
-
-event.preventDefault();
-
-const player = {
-id: Date.now().toString(),
-
-name: document.getElementById("playerName").value.trim(),
-
-ign: document.getElementById("ign").value.trim(),
-
-gameId: document.getElementById("gameId").value.trim(),
-
-phone: document.getElementById("phone").value.trim(),
-
-tournament: document.getElementById("tournament").value,
-
-team: document.getElementById("team").value.trim(),
-
-status: "Pending"
-};
-
-if (!/^[0-9]{10}$/.test(player.phone)) {
-document.getElementById("message").textContent =
-"Enter a valid 10-digit mobile number.";
-return;
-}
-
-try {
-
-const players = JSON.parse(
-localStorage.getItem("akPlayers") || "[]"
-);
-
-players.push(player);
-
-localStorage.setItem(
-"akPlayers",
-JSON.stringify(players)
-);
-
-form.reset();
-
-document.getElementById("message").textContent =
-"Registration submitted! Waiting for moderator approval.";
-
-} catch (error) {
-
-document.getElementById("message").textContent =
-"Could not save registration. Please try again.";
-
-}
-
-});
-
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
@@ -226,13 +167,12 @@ const firebaseConfig = {
   projectId: "ak-gaming-arena",
   storageBucket: "ak-gaming-arena.firebasestorage.app",
   messagingSenderId: "521400801518",
-  appId: "1:521400801518:web:2f2b3705cf8fb0ddbd7bff",
-  measurementId: "G-BTMQ21Y98K"
+  appId: "1:521400801518:web:2f2b3705cf8fb0ddbd7bff"
 };
 
 firebase.initializeApp(firebaseConfig);
-
 const database = firebase.database();
+
 const form = document.getElementById("registrationForm");
 const message = document.getElementById("message");
 
@@ -255,10 +195,6 @@ form.addEventListener("submit", async function(event) {
   };
 
   try {
-    if (!/^[0-9]{10}$/.test(player.phone)) {
-      throw new Error("Enter a valid 10-digit mobile number.");
-    }
-
     await database.ref("players").push(player);
 
     form.reset();
@@ -266,14 +202,16 @@ form.addEventListener("submit", async function(event) {
       "Registration submitted! Waiting for moderator approval.";
 
   } catch (error) {
-    message.textContent =
-      error.message || "Registration failed. Please try again.";
-  } finally {
-    button.disabled = false;
-    button.textContent = "SUBMIT REGISTRATION";
+    message.textContent = "Error: " + error.message;
   }
+
+  button.disabled = false;
+  button.textContent = "SUBMIT REGISTRATION";
 });
 </script>
+</body>
+</html>
+
 
 
 </body>

@@ -1,217 +1,280 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AK GAMING ARENA - Dashboard</title>
+<title>AK GAMING ARENA - Moderator Dashboard</title>
 
 <style>
 * { box-sizing: border-box; }
 
 body {
   margin: 0;
+  padding: 15px;
   background: #090909;
-  color: white;
+  color: #fff;
   font-family: Arial, sans-serif;
 }
 
 header {
-  background: #1b1b1b;
-  border-bottom: 2px solid orange;
-  padding: 20px 15px;
   text-align: center;
-}
-
-header h1 { color: orange; font-size: 23px; }
-
-.container {
-  padding: 20px;
-  max-width: 700px;
-  margin: auto;
-}
-
-.welcome { color: orange; font-size: 22px; }
-
-.stats {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-  margin: 25px 0;
-}
-
-.stat-card {
-  background: #202020;
-  border: 1px solid #444;
-  padding: 20px 10px;
+  padding: 18px 10px;
+  background: #171717;
+  border: 1px solid #ff7900;
   border-radius: 12px;
-  text-align: center;
+  margin-bottom: 15px;
 }
 
-.stat-card h2 { color: orange; font-size: 27px; }
-.stat-card p { color: #bbb; font-size: 13px; }
+header h1 {
+  color: #ff7900;
+  margin: 0 0 8px;
+  font-size: 24px;
+}
 
-.menu { display: grid; gap: 13px; }
+header p {
+  margin: 0;
+  color: #bbb;
+}
 
-.menu button {
-  background: #202020;
-  color: white;
-  border: 1px solid orange;
-  border-radius: 9px;
-  padding: 17px;
-  text-align: left;
-  font-size: 16px;
+.status {
+  margin-top: 12px;
+  font-size: 13px;
+  color: #ffb15c;
+}
+
+nav {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+nav button, button {
+  border: 0;
+  border-radius: 7px;
+  padding: 12px 10px;
+  background: #ff7900;
+  color: #111;
+  font-weight: bold;
   cursor: pointer;
+}
+
+nav button {
+  min-height: 44px;
+  font-size: 13px;
+}
+
+nav button:active, button:active {
+  opacity: .75;
 }
 
 .section {
   display: none;
-  margin-top: 25px;
-  padding: 20px;
-  background: #1b1b1b;
-  border-radius: 12px;
-  border: 1px solid #444;
+  background: #151515;
+  border: 1px solid #333;
+  border-radius: 10px;
+  padding: 15px;
+  margin-bottom: 18px;
 }
 
-.section.active { display: block; }
+.section.active {
+  display: block;
+}
 
-.section input, .section select {
+h2 {
+  color: #ff8a1c;
+  font-size: 20px;
+  margin-top: 0;
+}
+
+h3 {
+  color: #ffad5c;
+  margin-top: 22px;
+}
+
+label {
+  display: block;
+  margin: 13px 0 6px;
+  color: #ddd;
+  font-size: 14px;
+}
+
+input, select, textarea {
   width: 100%;
-  padding: 13px;
-  margin: 10px 0;
-  background: #292929;
-  border: 1px solid #555;
-  border-radius: 7px;
+  padding: 12px;
+  border: 1px solid #444;
+  border-radius: 6px;
+  background: #090909;
   color: white;
   font-size: 15px;
 }
 
-.action {
-  background: orange;
-  color: black;
-  border: none;
-  padding: 12px 16px;
-  border-radius: 7px;
-  font-weight: bold;
-  margin: 6px 4px 6px 0;
-  cursor: pointer;
+textarea {
+  min-height: 75px;
+  resize: vertical;
 }
 
-.danger { background: #b52b2b; color: white; }
+.action {
+  width: 100%;
+  margin-top: 14px;
+}
 
-.tournament-item {
-  padding: 14px;
-  background: #292929;
-  border-left: 3px solid orange;
-  margin: 12px 0;
-  border-radius: 5px;
+.danger {
+  background: #d93636;
+  color: white;
+}
+
+.secondary {
+  background: #444;
+  color: white;
+}
+
+.success {
+  background: #168b48;
+  color: white;
+}
+
+.card {
+  background: #202020;
+  border: 1px solid #383838;
+  border-radius: 8px;
+  padding: 12px;
+  margin: 10px 0;
   overflow-wrap: anywhere;
 }
 
-.logout {
+.card p {
+  margin: 7px 0;
+  color: #ddd;
+  font-size: 14px;
+}
+
+.card button {
   width: 100%;
-  background: #b52b2b;
-  color: white;
-  border: none;
-  padding: 15px;
+  margin-top: 7px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+}
+
+.stat {
+  background: #202020;
+  border: 1px solid #444;
   border-radius: 8px;
-  margin-top: 30px;
+  padding: 13px;
+  text-align: center;
 }
 
-#connectionStatus {
-  padding: 10px;
-  margin: 15px 0;
-  background: #222;
-  border-radius: 7px;
-  color: orange;
-  font-size: 13px;
+.stat strong {
+  display: block;
+  color: #ff8a1c;
+  font-size: 23px;
+  margin-bottom: 5px;
 }
 
-button:disabled { opacity: .6; }
+.stat span {
+  color: #ccc;
+  font-size: 12px;
+}
+
+.small-note {
+  color: #aaa;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid #383838;
+  margin: 18px 0;
+}
+
+@media (min-width: 700px) {
+  body { max-width: 1000px; margin: auto; }
+  nav { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
 </style>
 </head>
 
 <body>
 
 <header>
-  <h1>⚔ AK GAMING ARENA</h1>
-  <p>MODERATOR CONTROL PANEL</p>
+  <h1>🎮 AK GAMING ARENA</h1>
+  <p>Moderator Control Panel</p>
+  <div class="status" id="connectionStatus">Connecting to Firebase...</div>
 </header>
 
-<div class="container">
-
-<h2 class="welcome">Welcome, Moderator!</h2>
-<p>Manage your gaming tournaments here.</p>
-
-<div id="connectionStatus">Connecting to Firebase...</div>
-
-<div class="stats">
-  <div class="stat-card">
-    <h2 id="totalTournaments">0</h2>
-    <p>Total Tournaments</p>
-  </div>
-  <div class="stat-card">
-    <h2 id="totalPlayers">0</h2>
-    <p>Registered Players</p>
-  </div>
-  <div class="stat-card">
-    <h2 id="pendingPayments">0</h2>
-    <p>Pending Payments</p>
-  </div>
-  <div class="stat-card">
-    <h2 id="completedMatches">0</h2>
-    <p>Completed Matches</p>
-  </div>
-</div>
-
-<h3>MANAGEMENT MENU</h3>
-
-<div class="menu">
-  <button onclick="showSection('create')">🎮 Create Tournament</button>
+<nav>
+  <button onclick="showSection('home')">🏠 Dashboard</button>
+  <button onclick="showSection('tournaments')">🏆 Create Tournament</button>
   <button onclick="showSection('players')">👥 Manage Players</button>
   <button onclick="showSection('payments')">💳 Payment Management</button>
-  <button onclick="showSection('room')">🔑 Room Details</button>
-  <button onclick="showSection('results')">🏆 Match Results</button>
-  <button onclick="showSection('leaderboard')">🏆 Leaderboard</button>
-  <button onclick="showSection('prizes')">
-  💰 Prize Distribution
-</button>
+  <button onclick="showSection('rooms')">🔐 Room Details</button>
+  <button onclick="showSection('results')">📊 Match Results</button>
+  <button onclick="showSection('leaderboard')">🥇 Leaderboard</button>
   <button onclick="showSection('history')">📜 Tournament History</button>
-</div>
+  <button onclick="showSection('prizes')">💰 Prize Distribution</button>
+</nav>
 
-<section id="create" class="section">
-  <h2>🎮 Create Tournament</h2>
-  <input id="tName" placeholder="Tournament Name">
-  <input id="tFee" type="number" min="0" placeholder="Entry Fee (₹)">
-  <input id="tPrize" type="number" min="0" placeholder="Prize Pool (₹)">
+<main>
+  <section id="home" class="section active">
+  <h2>Dashboard Overview</h2>
+  <div class="stats">
+    <div class="stat"><strong id="totalTournaments">0</strong><span>Tournaments</span></div>
+    <div class="stat"><strong id="totalPlayers">0</strong><span>Registered Players</span></div>
+    <div class="stat"><strong id="pendingPayments">0</strong><span>Pending Payments</span></div>
+    <div class="stat"><strong id="totalResults">0</strong><span>Match Results</span></div>
+  </div>
+</section>
+
+<section id="tournaments" class="section">
+  <h2>🏆 Create Tournament</h2>
+  <label>Tournament Name</label>
+  <input id="tournamentName" placeholder="Enter tournament name">
+  <label>Entry Fee (₹)</label>
+  <input id="entryFee" type="number" value="30">
+  <label>Prize Pool (₹)</label>
+  <input id="tournamentPrize" placeholder="899 / 559 / 219">
+  <label>Tournament Date</label>
+  <input id="tournamentDate" type="date">
+  <label>Tournament Time</label>
+  <input id="tournamentTime" type="time">
   <button class="action" onclick="createTournament()">CREATE TOURNAMENT</button>
-  <div id="tournamentList"></div>
+  <h3>Available Tournaments</h3>
+  <div id="tournamentList">Loading tournaments...</div>
 </section>
 
 <section id="players" class="section">
-  <h2>👥 Player Applications</h2>
-  <p>Review and approve player registrations.</p>
+  <h2>👥 Manage Players</h2>
+  <label>Filter by Tournament</label>
+  <select id="playerTournamentFilter" onchange="displayPlayers()">
+    <option value="">All Tournaments</option>
+  </select>
   <div id="playerList">Loading players...</div>
 </section>
 
 <section id="payments" class="section">
   <h2>💳 Payment Management</h2>
-  <p>Manage and verify player payments.</p>
+  <label>Filter by Payment Status</label>
+  <select id="paymentFilter" onchange="displayPayments()">
+    <option value="">All Payments</option>
+    <option value="Unpaid">Unpaid</option>
+    <option value="Paid">Paid</option>
+  </select>
   <div id="paymentList">Loading payments...</div>
 </section>
 
-<section id="room" class="section">
-  <h2>🔑 Room Details</h2>
-
-  <label>Tournament name</label>
-  <input id="roomTournament" placeholder="Tournament Name">
-
+<section id="rooms" class="section">
+  <h2>🔐 Room Details</h2>
+  <label>Tournament</label>
+  <select id="roomTournament"></select>
   <label>Room ID</label>
-  <input id="roomId" placeholder="Enter Room ID">
-
-  <label>Room password</label>
-  <input id="roomPassword" type="text" placeholder="Enter Room Password">
-
+  <input id="roomId" placeholder="Enter room ID">
+  <label>Room Password</label>
+  <input id="roomPassword" placeholder="Enter room password">
   <label>Map</label>
   <select id="roomMap">
     <option>Erangel</option>
@@ -220,85 +283,57 @@ button:disabled { opacity: .6; }
     <option>Livik</option>
     <option>Other</option>
   </select>
-
-  <label>Match date</label>
+  <label>Match Date</label>
   <input id="roomDate" type="date">
-
-  <label>Match time</label>
+  <label>Match Time</label>
   <input id="roomTime" type="time">
-
-  <button class="action" onclick="publishRoom()">PUBLISH ROOM</button>
-  <button class="action danger" onclick="hideRoom()">HIDE ROOM</button>
-
-  <div id="roomStatus" class="tournament-item">
-    Room details have not been published.
-  </div>
+  <button class="action" onclick="saveRoom()">SAVE ROOM DETAILS</button>
+  <h3>Saved Room Details</h3>
+  <div id="roomList">No room details yet.</div>
+  <p class="small-note">Room details are stored in Firebase. Share them manually with players when needed.</p>
 </section>
 
 <section id="results" class="section">
-  <h2>🏆 Match Results</h2>
-
-  <input id="resultTournament" placeholder="Tournament Name">
-  <input id="matchNumber" type="number" placeholder="Match Number">
-  <input id="playerName" placeholder="Player / Team Name">
-  <input id="playerPosition" type="number" placeholder="Position">
-  <input id="playerKills" type="number" min="0" placeholder="Kills">
-  <input id="playerPoints" type="number" min="0" placeholder="Total Points">
-
-  <button class="action" onclick="publishResult()">PUBLISH RESULT</button>
-  <div id="resultsList"></div>
+  <h2>📊 Match Results</h2>
+  <label>Tournament</label>
+  <select id="resultTournament"></select>
+  <label>Match Number</label>
+  <input id="matchNumber" type="number" placeholder="1">
+  <label>Player or Team Name</label>
+  <input id="resultPlayer" placeholder="Player or team name">
+  <label>Position</label>
+  <input id="resultPosition" type="number" placeholder="1">
+  <label>Kills</label>
+  <input id="resultKills" type="number" value="0">
+  <label>Total Points</label>
+  <input id="resultPoints" type="number" value="0">
+  <button class="action" onclick="addResult()">SAVE MATCH RESULT</button>
+  <h3>Saved Results</h3>
+  <div id="resultList">No results yet.</div>
 </section>
 
 <section id="leaderboard" class="section">
-  <h2>🏆 AK GAMING ARENA LEADERBOARD</h2>
-  <div id="leaderboardList">No match results available yet.</div>
+  <h2>🥇 Leaderboard</h2>
+  <label>Tournament</label>
+  <select id="leaderboardTournament" onchange="displayLeaderboard()"></select>
+  <div id="leaderboardList">Select a tournament.</div>
 </section>
 
 <section id="history" class="section">
-  <h2>📜 TOURNAMENT HISTORY</h2>
-  <section id="prizes" class="section">
-  <h2>💰 Prize Distribution</h2>
-  <p>Record and manage tournament winner payments.</p>
-
-  <label>Tournament Name</label>
-  <input id="prizeTournament" placeholder="Tournament Name">
-
-  <label>Winner Name</label>
-  <input id="prizeWinner" placeholder="Winner Name">
-
-  <label>Winner Position</label>
-  <select id="prizePosition" onchange="setPrizeAmount()">
-    <option value="">Select Position</option>
-    <option value="1">🥇 1st Place</option>
-    <option value="2">🥈 2nd Place</option>
-    <option value="3">🥉 3rd Place</option>
-  </select>
-
-  <label>Prize Amount (₹)</label>
-  <input id="prizeAmount" type="number" readonly placeholder="Prize amount">
-
-  <label>Winner UPI ID</label>
-  <input id="winnerUpi" placeholder="Enter winner UPI ID">
-
-  <button class="action" onclick="addPrize()">
-    ADD WINNER
-  </button>
-
-  <h3>Prize Payment Records</h3>
-  <div id="prizeList">Loading prize records...</div>
-</section>
+  <h2>📜 Tournament History</h2>
   <p>Previously completed tournaments and their results.</p>
   <div id="historyList">No tournament history available yet.</div>
 </section>
+
 <section id="prizes" class="section">
   <h2>💰 Prize Distribution</h2>
-  <p>Manage tournament winner payments.</p>
+  <p>Record winner payments. You will transfer the prize manually through UPI.</p>
 
   <label>Tournament Name</label>
-  <input id="prizeTournament" placeholder="Tournament Name">
+  <input id="prizeTournament" placeholder="Enter tournament name">
 
   <label>Winner Name</label>
-  <input id="prizeWinner" placeholder="Winner Name">
+  <input id="prizeWinner" placeholder="Enter winner name">
 
   <label>Winner Position</label>
   <select id="prizePosition" onchange="setPrizeAmount()">
@@ -309,22 +344,19 @@ button:disabled { opacity: .6; }
   </select>
 
   <label>Prize Amount (₹)</label>
-  <input id="prizeAmount" type="number" readonly placeholder="Prize Amount">
+  <input id="prizeAmount" type="number" readonly placeholder="Automatically selected">
 
   <label>Winner UPI ID</label>
-  <input id="winnerUpi" placeholder="Enter Winner UPI ID">
+  <input id="winnerUpi" placeholder="Enter winner UPI ID">
 
   <button class="action" onclick="addPrize()">ADD WINNER</button>
 
   <h3>Prize Payment Records</h3>
   <div id="prizeList">No prize records yet.</div>
 </section>
-<button class="logout" onclick="logout()">LOGOUT</button>
-
-</div>
+  </main>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 
 <script>
@@ -339,612 +371,531 @@ const firebaseConfig = {
 };
 
 firebase.initializeApp(firebaseConfig);
-const auth = firebase.auth();
-
-auth.onAuthStateChanged(function(user) {
-  if (!user) {
-    window.location.replace("login.html");
-  }
-});  
 const db = firebase.database();
-auth.onAuthStateChanged(function(user) {
-  if (!user) {
-    window.location.replace("login.html");
-    return;
-  }
 
-  startDatabaseListeners();
-});
-let players = {};
 let tournaments = {};
+let players = {};
+let rooms = {};
 let results = {};
-let room = null;
 let prizeDistributions = {};
-  
-const statusBox = document.getElementById("connectionStatus");
+
+const $ = id => document.getElementById(id);
+
+function safe(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;",
+    '"': "&quot;", "'": "&#39;"
+  })[char]);
+}
 
 function showSection(id) {
-  document.querySelectorAll(".section").forEach(s =>
-    s.classList.remove("active")
-  );
-  document.getElementById(id).classList.add("active");
+  document.querySelectorAll(".section").forEach(section => {
+    section.classList.remove("active");
+  });
 
-  if (id === "players") renderPlayers();
-  if (id === "payments") loadPayments();
+  const selected = $(id);
+  if (selected) selected.classList.add("active");
+
+  if (id === "players") displayPlayers();
+  if (id === "payments") displayPayments();
+  if (id === "rooms") displayRooms();
   if (id === "results") displayResults();
   if (id === "leaderboard") displayLeaderboard();
   if (id === "history") displayHistory();
-  if (id === "room") renderRoomStatus();
   if (id === "prizes") displayPrizes();
-  
 }
 
 function showError(error) {
-  statusBox.textContent = "Firebase error: " + error.message;
-  statusBox.style.color = "#ff6666";
+  console.error(error);
+  $("connectionStatus").textContent =
+    "Firebase error: " + (error.message || error);
 }
 
-function safeText(value) {
-  return String(value ?? "");
-}
+function startDatabaseListeners() {
+  db.ref(".info/connected").on("value", snapshot => {
+    $("connectionStatus").textContent = snapshot.val()
+      ? "🟢 Connected to Firebase"
+      : "🔴 Not connected to Firebase";
+  });
 
-function makeCard() {
-  const card = document.createElement("div");
-  card.className = "tournament-item";
-  return card;
-}
+  db.ref("tournaments").on("value", snapshot => {
+    tournaments = snapshot.val() || {};
+    displayTournaments();
+    updateTournamentSelects();
+    updateStats();
+  }, showError);
 
-function addText(parent, tag, value) {
-  const el = document.createElement(tag);
-  el.textContent = value;
-  parent.appendChild(el);
-  return el;
-}
+  db.ref("players").on("value", snapshot => {
+    players = snapshot.val() || {};
+    displayPlayers();
+    displayPayments();
+    updateStats();
+  }, showError);
 
-function startDatabaseListeners() {// Live Firebase listeners
+  db.ref("roomDetails").on("value", snapshot => {
+    rooms = snapshot.val() || {};
+    displayRooms();
+  }, showError);
 
-db.ref("players").on("value", snapshot => {
-  players = snapshot.val() || {};
-  renderStats();
-  renderPlayers();
-  loadPayments();
-}, showError);
+  db.ref("matchResults").on("value", snapshot => {
+    results = snapshot.val() || {};
+    displayResults();
+    displayLeaderboard();
+    displayHistory();
+    updateStats();
+  }, showError);
 
-db.ref("tournaments").on("value", snapshot => {
-  tournaments = snapshot.val() || {};
-  renderStats();
-  renderTournaments();
-}, showError);
-
-db.ref("matchResults").on("value", snapshot => {
-  results = snapshot.val() || {};
-  renderStats();
-  displayResults();
-  displayLeaderboard();
-  displayHistory();
-}, showError);
-
-db.ref("roomDetails").on("value", snapshot => {
-  room = snapshot.val() || null;
-  renderRoomStatus();
-}, showError);
   db.ref("prizeDistributions").on("value", snapshot => {
-  prizeDistributions = snapshot.val() || {};
-  displayPrizes();
-}, showError);
-
-db.ref(".info/connected").on("value", snapshot => {
-  if (snapshot.val()) {
-    statusBox.textContent = "🟢 Connected to Firebase";
-    statusBox.style.color = "#39d98a";
-  } else {
-    statusBox.textContent = "🔴 Firebase disconnected";
-    statusBox.style.color = "#ff6666";
-    }
-});
-
+    prizeDistributions = snapshot.val() || {};
+    displayPrizes();
+  }, showError);
 }
 
-function renderStats() {
-  document.getElementById("totalPlayers").textContent =
-    Object.keys(players).length;
+function updateStats() {
+  $("totalTournaments").textContent = Object.keys(tournaments).length;
+  $("totalPlayers").textContent = Object.keys(players).length;
 
-  document.getElementById("totalTournaments").textContent =
-    Object.keys(tournaments).length;
-
-  document.getElementById("pendingPayments").textContent =
-    Object.values(players).filter(p =>
-      (p.paymentStatus || "Unpaid") !== "Paid"
+  $("pendingPayments").textContent =
+    Object.values(players).filter(player =>
+      (player.paymentStatus || player.payment || "Unpaid") !== "Paid"
     ).length;
 
-  document.getElementById("completedMatches").textContent =
-    Object.keys(results).length;
+  $("totalResults").textContent = Object.keys(results).length;
 }
 
-// Tournament management
+function updateTournamentSelects() {
+  const selects = [
+    "roomTournament",
+    "resultTournament",
+    "leaderboardTournament",
+    "playerTournamentFilter"
+  ];
 
-async function createTournament() {
-  const name = document.getElementById("tName").value.trim();
-  const fee = document.getElementById("tFee").value;
-  const prize = document.getElementById("tPrize").value;
+  selects.forEach(id => {
+    const select = $(id);
+    if (!select) return;
 
-  if (!name || fee === "" || prize === "") {
-    alert("Please fill all tournament details.");
-    return;
-  }
+    const previous = select.value;
+    const firstText = id === "playerTournamentFilter"
+      ? "All Tournaments"
+      : "Select Tournament";
 
-  try {
-    await db.ref("tournaments").push({
-      name,
-      fee: Number(fee),
-      prize: Number(prize),
-      createdAt: Date.now()
+    select.innerHTML =
+      `<option value="">${firstText}</option>`;
+
+    Object.entries(tournaments).forEach(([key, tournament]) => {
+      const name = tournament.name || "Unnamed Tournament";
+      select.innerHTML +=
+        `<option value="${safe(name)}">${safe(name)}</option>`;
     });
 
-    document.getElementById("tName").value = "";
-    document.getElementById("tFee").value = "";
-    document.getElementById("tPrize").value = "";
-
-    alert("Tournament created successfully!");
-  } catch (error) {
-    alert("Could not create tournament: " + error.message);
-  }
-}
-
-function renderTournaments() {
-  const list = document.getElementById("tournamentList");
-  list.replaceChildren();
-
-  Object.entries(tournaments).forEach(([id, t]) => {
-    const card = makeCard();
-    addText(card, "h3", t.name);
-    addText(card, "p", "Entry Fee: ₹" + t.fee +
-      " | Prize Pool: ₹" + t.prize);
-
-    const del = document.createElement("button");
-    del.className = "action danger";
-    del.textContent = "DELETE";
-    del.onclick = async () => {
-      if (confirm("Delete this tournament?")) {
-        try {
-          await db.ref("tournaments/" + id).remove();
-        } catch (e) { alert(e.message); }
-      }
-    };
-    card.appendChild(del);
-    list.appendChild(card);
-  });
-}
-
-// Player management
-
-function renderPlayers() {
-  const list = document.getElementById("playerList");
-  list.replaceChildren();
-
-  const entries = Object.entries(players);
-
-  if (!entries.length) {
-    list.textContent = "No registrations yet.";
-    return;
-  }
-
-  entries.forEach(([id, p]) => {
-    const card = makeCard();
-    addText(card, "h3", p.name);
-    addText(card, "p", "IGN: " + safeText(p.ign));
-    addText(card, "p", "Game ID: " + safeText(p.gameId));
-    addText(card, "p", "Phone: " + safeText(p.phone));
-    addText(card, "p", "UPI Transaction ID: " + safeText(p.transactionId || "Not submitted"));
-    addText(card, "p", "Tournament: " + safeText(p.tournament));
-    addText(card, "p", "Team: " + safeText(p.team));
-    addText(card, "p", "Status: " + safeText(p.status || "Pending"));
-
-    if ((p.status || "Pending") === "Pending") {
-      const approve = document.createElement("button");
-      approve.className = "action";
-      approve.textContent = "APPROVE";
-      approve.onclick = () => updatePlayer(id, "Approved");
-
-      const reject = document.createElement("button");
-      reject.className = "action danger";
-      reject.textContent = "REJECT";
-      reject.onclick = () => updatePlayer(id, "Rejected");
-
-      card.append(approve, reject);
+    if ([...select.options].some(option => option.value === previous)) {
+      select.value = previous;
     }
-
-    list.appendChild(card);
   });
 }
 
-async function updatePlayer(id, newStatus) {
-  try {
-    await db.ref("players/" + id).update({ status: newStatus });
-  } catch (error) {
-    alert("Could not update player: " + error.message);
-  }
-}
+function createTournament() {
+  const name = $("tournamentName").value.trim();
+  const entryFee = Number($("entryFee").value || 0);
+  const prize = $("tournamentPrize").value.trim();
 
-// Payment management
+  if (!name) return alert("Enter tournament name.");
 
-function loadPayments() {
-  const list = document.getElementById("paymentList");
-  list.replaceChildren();
-
-  const entries = Object.entries(players);
-
-  if (!entries.length) {
-    list.textContent = "No registered players found.";
-    return;
-  }
-
-  entries.forEach(([id, p]) => {
-    const card = makeCard();
-
-    addText(card, "h3", p.name);
-    addText(card, "p", "Game ID: " + safeText(p.gameId));
-    addText(card, "p", "Tournament: " + safeText(p.tournament));
-
-    const payment = p.paymentStatus || "Unpaid";
-    const paymentText = addText(card, "h3", "Payment: " + payment);
-    paymentText.style.color =
-      payment === "Paid" ? "#39d98a" : "orange";
-
-    const transaction = document.createElement("input");
-    transaction.placeholder = "Enter transaction ID";
-    transaction.value = p.transactionId || "";
-
-    const paid = document.createElement("button");
-    paid.className = "action";
-    paid.textContent = "MARK AS PAID";
-    paid.onclick = async () => {
-      if (!transaction.value.trim()) {
-        alert("Please enter the transaction ID.");
-        return;
-      }
-      try {
-        await db.ref("players/" + id).update({
-          paymentStatus: "Paid",
-          transactionId: transaction.value.trim()
-        });
-        alert("Payment marked as paid!");
-      } catch (e) { alert(e.message); }
-    };
-
-    const unpaid = document.createElement("button");
-    unpaid.className = "action danger";
-    unpaid.textContent = "MARK UNPAID";
-    unpaid.onclick = async () => {
-      try {
-        await db.ref("players/" + id).update({
-          paymentStatus: "Unpaid"
-        });
-      } catch (e) { alert(e.message); }
-    };
-
-    card.append(transaction, paid, unpaid);
-    list.appendChild(card);
-  });
-}
-
-// Room management
-
-async function publishRoom() {
   const data = {
-    tournament: document.getElementById("roomTournament").value.trim(),
-    roomId: document.getElementById("roomId").value.trim(),
-    password: document.getElementById("roomPassword").value.trim(),
-    map: document.getElementById("roomMap").value,
-    date: document.getElementById("roomDate").value,
-    time: document.getElementById("roomTime").value,
-    published: true
+    name,
+    entryFee,
+    prize,
+    date: $("tournamentDate").value,
+    time: $("tournamentTime").value,
+    createdAt: Date.now()
   };
 
-  if (!data.tournament || !data.roomId || !data.password ||
-      !data.date || !data.time) {
-    alert("Please fill all room details.");
-    return;
-  }
-
-  try {
-    await db.ref("roomDetails").set(data);
-    alert("Room details published!");
-  } catch (e) { alert("Could not publish room: " + e.message); }
+  db.ref("tournaments").push(data)
+    .then(() => {
+      alert("Tournament created successfully!");
+      $("tournamentName").value = "";
+      $("tournamentPrize").value = "";
+    })
+    .catch(showError);
 }
 
-async function hideRoom() {
-  if (!room) {
-    alert("No room details available.");
+function displayTournaments() {
+  const list = $("tournamentList");
+  if (!list) return;
+
+  const entries = Object.entries(tournaments);
+  if (!entries.length) {
+    list.innerHTML = "No tournaments created yet.";
     return;
   }
 
-  try {
-    await db.ref("roomDetails").update({ published: false });
-    alert("Room details hidden.");
-  } catch (e) { alert(e.message); }
+  list.innerHTML = entries.map(([key, t]) => `
+    <div class="card">
+      <strong>${safe(t.name)}</strong>
+      <p>Entry Fee: ₹${safe(t.entryFee ?? 0)}</p>
+      <p>Prize: ${safe(t.prize || "Not specified")}</p>
+      <p>${safe(t.date || "")} ${safe(t.time || "")}</p>
+      <button class="danger" onclick="deleteTournament('${key}')">
+        DELETE TOURNAMENT
+      </button>
+    </div>
+  `).join("");
 }
 
-function renderRoomStatus() {
-  const el = document.getElementById("roomStatus");
-  if (!room || !room.published) {
-    el.textContent = "Room details are currently hidden.";
-    return;
-  }
-
-  el.textContent = "PUBLISHED — " + room.tournament +
-    " | Map: " + room.map +
-    " | Match: " + room.date + " at " + room.time;
+function deleteTournament(key) {
+  if (!confirm("Delete this tournament?")) return;
+  db.ref("tournaments/" + key).remove().catch(showError);
 }
 
-// Match results
+function displayPlayers() {
+  const list = $("playerList");
+  if (!list) return;
 
-async function publishResult() {
-  const tournament = document.getElementById("resultTournament").value.trim();
-  const match = document.getElementById("matchNumber").value;
-  const player = document.getElementById("playerName").value.trim();
-  const position = document.getElementById("playerPosition").value;
-  const kills = document.getElementById("playerKills").value;
-  const points = document.getElementById("playerPoints").value;
+  const filter = $("playerTournamentFilter").value;
+  const entries = Object.entries(players).filter(([key, p]) =>
+    !filter || p.tournament === filter
+  );
 
-  if (!tournament || !match || !player ||
-      position === "" || kills === "" || points === "") {
-    alert("Please fill all fields.");
+  if (!entries.length) {
+    list.innerHTML = "No players found.";
     return;
   }
 
-  try {
-    await db.ref("matchResults").push({
-      tournament,
-      match: Number(match),
-      player,
-      position: Number(position),
-      kills: Number(kills),
-      points: Number(points),
-      createdAt: Date.now()
-    });
+  list.innerHTML = entries.map(([key, p]) => `
+    <div class="card">
+      <strong>${safe(p.name || "Player")}</strong>
+      <p>Tournament: ${safe(p.tournament || "-")}</p>
+      <p>Game ID: ${safe(p.gameId || p.ign || "-")}</p>
+      <p>Phone: ${safe(p.phone || "-")}</p>
+      <p>Transaction ID: ${safe(p.transactionId || "-")}</p>
+      <p>Approval: ${safe(p.status || "Pending")}</p>
+      <p>Payment: ${safe(p.paymentStatus || p.payment || "Unpaid")}</p>
+      <button class="success" onclick="approvePlayer('${key}')">
+        APPROVE PLAYER
+      </button>
+      <button class="secondary" onclick="rejectPlayer('${key}')">
+        SET PENDING
+      </button>
+      <button class="danger" onclick="deletePlayer('${key}')">
+        DELETE PLAYER
+      </button>
+    </div>
+  `).join("");
+}
 
-    ["resultTournament", "matchNumber", "playerName",
-     "playerPosition", "playerKills", "playerPoints"]
-      .forEach(id => document.getElementById(id).value = "");
+function approvePlayer(key) {
+  db.ref("players/" + key).update({status: "Approved"})
+    .catch(showError);
+}
 
-    alert("Match result published successfully!");
-  } catch (e) {
-    alert("Could not publish result: " + e.message);
+function rejectPlayer(key) {
+  db.ref("players/" + key).update({status: "Pending"})
+    .catch(showError);
+}
+
+function deletePlayer(key) {
+  if (!confirm("Delete this player?")) return;
+  db.ref("players/" + key).remove().catch(showError);
+}
+
+function displayPayments() {
+  const list = $("paymentList");
+  if (!list) return;
+
+  const filter = $("paymentFilter").value;
+  const entries = Object.entries(players).filter(([key, p]) => {
+    const status = p.paymentStatus || p.payment || "Unpaid";
+    return !filter || status === filter;
+  });
+
+  if (!entries.length) {
+    list.innerHTML = "No payment records found.";
+    return;
   }
+
+  list.innerHTML = entries.map(([key, p]) => `
+    <div class="card">
+      <strong>${safe(p.name || "Player")}</strong>
+      <p>Tournament: ${safe(p.tournament || "-")}</p>
+      <p>Phone: ${safe(p.phone || "-")}</p>
+      <p>Transaction ID: ${safe(p.transactionId || "-")}</p>
+      <p>Payment: ${safe(p.paymentStatus || p.payment || "Unpaid")}</p>
+      <button class="success" onclick="setPayment('${key}', 'Paid')">
+        MARK AS PAID
+      </button>
+      <button class="secondary" onclick="setPayment('${key}', 'Unpaid')">
+        MARK UNPAID
+      </button>
+    </div>
+  `).join("");
+}
+
+function setPayment(key, status) {
+  db.ref("players/" + key).update({
+    paymentStatus: status,
+    payment: status
+  }).catch(showError);
+}
+
+function saveRoom() {
+  const tournament = $("roomTournament").value;
+  const roomId = $("roomId").value.trim();
+  const password = $("roomPassword").value.trim();
+
+  if (!tournament || !roomId || !password) {
+    return alert("Enter tournament, room ID and password.");
+  }
+
+  const data = {
+    tournament,
+    roomId,
+    password,
+    map: $("roomMap").value,
+    date: $("roomDate").value,
+    time: $("roomTime").value,
+    published: true,
+    updatedAt: Date.now()
+  };
+
+  db.ref("roomDetails").push(data)
+    .then(() => {
+      alert("Room details saved.");
+      $("roomId").value = "";
+      $("roomPassword").value = "";
+    })
+    .catch(showError);
+}
+
+function displayRooms() {
+  const list = $("roomList");
+  if (!list) return;
+
+  const entries = Object.entries(rooms);
+  if (!entries.length) {
+    list.innerHTML = "No room details yet.";
+    return;
+  }
+
+  list.innerHTML = entries.map(([key, r]) => `
+    <div class="card">
+      <strong>${safe(r.tournament || "-")}</strong>
+      <p>Room ID: ${safe(r.roomId || "-")}</p>
+      <p>Password: ${safe(r.password || "-")}</p>
+      <p>Map: ${safe(r.map || "-")}</p>
+      <p>Date: ${safe(r.date || "-")} ${safe(r.time || "")}</p>
+      <button class="danger" onclick="deleteRoom('${key}')">
+        DELETE ROOM DETAILS
+      </button>
+    </div>
+  `).join("");
+}
+
+function deleteRoom(key) {
+  if (!confirm("Delete these room details?")) return;
+  db.ref("roomDetails/" + key).remove().catch(showError);
+}
+
+function addResult() {
+  const tournament = $("resultTournament").value;
+  const player = $("resultPlayer").value.trim();
+
+  if (!tournament || !player) {
+    return alert("Select tournament and enter player/team name.");
+  }
+
+  const data = {
+    tournament,
+    matchNumber: Number($("matchNumber").value || 1),
+    player,
+    position: Number($("resultPosition").value || 0),
+    kills: Number($("resultKills").value || 0),
+    points: Number($("resultPoints").value || 0),
+    createdAt: Date.now()
+  };
+
+  db.ref("matchResults").push(data)
+    .then(() => {
+      alert("Match result saved.");
+      $("resultPlayer").value = "";
+      $("resultPosition").value = "";
+      $("resultKills").value = "0";
+      $("resultPoints").value = "0";
+    })
+    .catch(showError);
 }
 
 function displayResults() {
-  const list = document.getElementById("resultsList");
-  list.replaceChildren();
+  const list = $("resultList");
+  if (!list) return;
 
   const entries = Object.entries(results);
-
   if (!entries.length) {
-    list.textContent = "No match results available yet.";
+    list.innerHTML = "No match results yet.";
     return;
   }
 
-  entries.forEach(([id, r]) => {
-    const card = makeCard();
-    addText(card, "h3", r.tournament);
-    addText(card, "p", "Match: " + r.match);
-    addText(card, "p", "Player: " + r.player);
-    addText(card, "p", "Position: " + r.position);
-    addText(card, "p", "Kills: " + r.kills);
-    addText(card, "p", "Points: " + r.points);
-
-    const del = document.createElement("button");
-    del.className = "action danger";
-    del.textContent = "DELETE";
-    del.onclick = async () => {
-      if (confirm("Delete this result?")) {
-        try {
-          await db.ref("matchResults/" + id).remove();
-        } catch (e) { alert(e.message); }
-      }
-    };
-
-    card.appendChild(del);
-    list.appendChild(card);
-  });
+  list.innerHTML = entries.map(([key, r]) => `
+    <div class="card">
+      <strong>${safe(r.player || "-")}</strong>
+      <p>Tournament: ${safe(r.tournament || "-")}</p>
+      <p>Match: ${safe(r.matchNumber || "-")} | Position: ${safe(r.position || "-")}</p>
+      <p>Kills: ${safe(r.kills || 0)} | Points: ${safe(r.points || 0)}</p>
+      <button class="danger" onclick="deleteResult('${key}')">
+        DELETE RESULT
+      </button>
+    </div>
+  `).join("");
 }
 
-// Leaderboard
+function deleteResult(key) {
+  if (!confirm("Delete this match result?")) return;
+  db.ref("matchResults/" + key).remove().catch(showError);
+}
 
 function displayLeaderboard() {
-  const list = document.getElementById("leaderboardList");
-  list.replaceChildren();
+  const list = $("leaderboardList");
+  if (!list) return;
 
-  const ranking = {};
-
-  Object.values(results).forEach(r => {
-    const name = r.player;
-    if (!ranking[name]) {
-      ranking[name] = { name, kills: 0, points: 0 };
-    }
-    ranking[name].kills += Number(r.kills) || 0;
-    ranking[name].points += Number(r.points) || 0;
-  });
-
-  const sorted = Object.values(ranking).sort(
-    (a, b) => b.points - a.points || b.kills - a.kills
-  );
-
-  if (!sorted.length) {
-    list.textContent = "No match results available yet.";
+  const tournament = $("leaderboardTournament").value;
+  if (!tournament) {
+    list.innerHTML = "Select a tournament.";
     return;
   }
 
-  sorted.forEach((p, index) => {
-    const card = makeCard();
-    addText(card, "h3", (index + 1) + ". " + p.name);
-    addText(card, "p", "Kills: " + p.kills +
-      " | Points: " + p.points);
-    list.appendChild(card);
-  });
-}
+  const totals = {};
 
-// Tournament history
+  Object.values(results).forEach(r => {
+    if (r.tournament !== tournament) return;
+    const name = r.player || "Unknown";
+    if (!totals[name]) totals[name] = {kills: 0, points: 0};
+
+    totals[name].kills += Number(r.kills || 0);
+    totals[name].points += Number(r.points || 0);
+  });
+
+  const ranking = Object.entries(totals)
+    .sort((a, b) => b[1].points - a[1].points);
+
+  if (!ranking.length) {
+    list.innerHTML = "No results for this tournament.";
+    return;
+  }
+
+  list.innerHTML = ranking.map(([name, score], index) => `
+    <div class="card">
+      <strong>${index + 1}. ${safe(name)}</strong>
+      <p>Total Points: ${score.points} | Total Kills: ${score.kills}</p>
+    </div>
+  `).join("");
+}
 
 function displayHistory() {
-  const list = document.getElementById("historyList");
-  list.replaceChildren();
+  const list = $("historyList");
+  if (!list) return;
 
-  const grouped = {};
-
-  Object.values(results).forEach(r => {
-    const name = r.tournament || "Unnamed Tournament";
-    if (!grouped[name]) grouped[name] = [];
-    grouped[name].push(r);
-  });
-
-  if (!Object.keys(grouped).length) {
-    list.textContent = "No tournament history available yet.";
+  const names = Object.values(tournaments);
+  if (!names.length) {
+    list.innerHTML = "No tournament history available yet.";
     return;
   }
 
-  Object.entries(grouped).forEach(([name, matches]) => {
-    const card = makeCard();
-    addText(card, "h3", name);
+  list.innerHTML = names.map(t => {
+    const count = Object.values(results)
+      .filter(r => r.tournament === t.name).length;
 
-    matches.forEach(r => {
-      addText(card, "p",
-        "Match " + r.match + " | " + r.player +
-        " | Position: " + r.position +
-        " | Kills: " + r.kills +
-        " | Points: " + r.points
-      );
-    });
-
-    list.appendChild(card);
-  });
+    return `
+      <div class="card">
+        <strong>${safe(t.name)}</strong>
+        <p>Entry Fee: ₹${safe(t.entryFee ?? 0)}</p>
+        <p>Recorded match results: ${count}</p>
+      </div>
+    `;
+  }).join("");
 }
-// PRIZE DISTRIBUTION
 
 function setPrizeAmount() {
-  const position = document.getElementById("prizePosition").value;
-
-  const prizes = {
-    "1": 899,
-    "2": 559,
-    "3": 219
-  };
-
-  document.getElementById("prizeAmount").value =
-    prizes[position] || "";
+  const amounts = {"1": 899, "2": 559, "3": 219};
+  $("prizeAmount").value = amounts[$("prizePosition").value] || "";
 }
 
-async function addPrize() {
-  const tournament = document.getElementById("prizeTournament").value.trim();
-  const winner = document.getElementById("prizeWinner").value.trim();
-  const position = document.getElementById("prizePosition").value;
-  const amount = document.getElementById("prizeAmount").value;
-  const upi = document.getElementById("winnerUpi").value.trim();
+function addPrize() {
+  const tournament = $("prizeTournament").value.trim();
+  const winner = $("prizeWinner").value.trim();
+  const position = $("prizePosition").value;
+  const amount = Number($("prizeAmount").value);
+  const upi = $("winnerUpi").value.trim();
 
-  if (!tournament || !winner || !position || !amount || !upi) {
-    alert("Please fill all prize details.");
-    return;
+  if (!tournament || !winner || !position || !upi) {
+    return alert("Please fill in all prize details.");
   }
 
-  try {
-    await db.ref("prizeDistributions").push({
-      tournament,
-      winner,
-      position: Number(position),
-      amount: Number(amount),
-      upi,
-      paymentStatus: "Pending",
-      createdAt: Date.now()
-    });
+  const data = {
+    tournament,
+    winner,
+    position,
+    amount,
+    upi,
+    paymentStatus: "Pending",
+    createdAt: Date.now()
+  };
 
-    document.getElementById("prizeTournament").value = "";
-    document.getElementById("prizeWinner").value = "";
-    document.getElementById("prizePosition").value = "";
-    document.getElementById("prizeAmount").value = "";
-    document.getElementById("winnerUpi").value = "";
-
-    alert("Winner added successfully!");
-  } catch (error) {
-    alert("Could not add winner: " + error.message);
-  }
+  db.ref("prizeDistributions").push(data)
+    .then(() => {
+      alert("Winner added. Prize payment is Pending.");
+      $("prizeTournament").value = "";
+      $("prizeWinner").value = "";
+      $("prizePosition").value = "";
+      $("prizeAmount").value = "";
+      $("winnerUpi").value = "";
+    })
+    .catch(showError);
 }
 
 function displayPrizes() {
-  const list = document.getElementById("prizeList");
-  list.replaceChildren();
+  const list = $("prizeList");
+  if (!list) return;
 
   const entries = Object.entries(prizeDistributions);
-
   if (!entries.length) {
-    list.textContent = "No prize records yet.";
+    list.innerHTML = "No prize records yet.";
     return;
   }
 
-  entries.forEach(([id, p]) => {
-    const card = makeCard();
-
-    const positions = {
-      1: "🥇 1st Place",
-      2: "🥈 2nd Place",
-      3: "🥉 3rd Place"
-    };
-
-    addText(card, "h3", p.winner);
-    addText(card, "p", "Tournament: " + safeText(p.tournament));
-    addText(card, "p", "Position: " + positions[p.position]);
-    addText(card, "p", "Prize: ₹" + p.amount);
-    addText(card, "p", "UPI ID: " + safeText(p.upi));
-
-    const status = addText(card, "h3",
-      "Payment: " + (p.paymentStatus || "Pending"));
-
-    status.style.color =
-      p.paymentStatus === "Paid" ? "#39d98a" : "orange";
-
-    const paid = document.createElement("button");
-    paid.className = "action";
-    paid.textContent = "MARK AS PAID";
-
-    paid.onclick = async () => {
-      if (!confirm("Confirm that you have paid ₹" + p.amount +
-          " to " + p.winner + "?")) return;
-
-      try {
-        await db.ref("prizeDistributions/" + id).update({
-          paymentStatus: "Paid",
-          paidAt: Date.now()
-        });
-        alert("Prize payment marked as paid!");
-      } catch (error) {
-        alert(error.message);
-      }
-    };
-
-    const pending = document.createElement("button");
-    pending.className = "action danger";
-    pending.textContent = "MARK PENDING";
-
-    pending.onclick = async () => {
-      try {
-        await db.ref("prizeDistributions/" + id).update({
-          paymentStatus: "Pending",
-          paidAt: null
-        });
-      } catch (error) {
-        alert(error.message);
-      }
-    };
-
-    card.append(paid, pending);
-    list.appendChild(card);
-  });
+  list.innerHTML = entries.map(([key, p]) => `
+    <div class="card">
+      <strong>${safe(p.winner || "-")}</strong>
+      <p>Tournament: ${safe(p.tournament || "-")}</p>
+      <p>Position: ${safe(p.position || "-")} | Prize: ₹${safe(p.amount || 0)}</p>
+      <p>UPI ID: ${safe(p.upi || "-")}</p>
+      <p>Payment Status: <strong>${safe(p.paymentStatus || "Pending")}</strong></p>
+      <button class="success" onclick="setPrizeStatus('${key}', 'Paid')">
+        MARK AS PAID
+      </button>
+      <button class="secondary" onclick="setPrizeStatus('${key}', 'Pending')">
+        MARK PENDING
+      </button>
+      <button class="danger" onclick="deletePrize('${key}')">
+        DELETE RECORD
+      </button>
+    </div>
+  `).join("");
 }
-function logout() {
-  auth.signOut().then(() => {
-    window.location.replace("login.html");
-  });
+
+function setPrizeStatus(key, status) {
+  db.ref("prizeDistributions/" + key)
+    .update({paymentStatus: status})
+    .catch(showError);
 }
+
+function deletePrize(key) {
+  if (!confirm("Delete this prize record?")) return;
+  db.ref("prizeDistributions/" + key).remove().catch(showError);
+}
+
+startDatabaseListeners();
 </script>
+
 </body>
 </html>
+  

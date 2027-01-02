@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -216,11 +217,11 @@ hr {
   <button onclick="showSection('results')">📊 Match Results</button>
   <button onclick="showSection('leaderboard')">🥇 Leaderboard</button>
   <button onclick="showSection('history')">📜 Tournament History</button>
-  <button onclick="showSection('prizes')">💰 Prize Distribution</button>
 </nav>
 
 <main>
-  <section id="home" class="section active">
+
+<section id="home" class="section active">
   <h2>Dashboard Overview</h2>
   <div class="stats">
     <div class="stat"><strong id="totalTournaments">0</strong><span>Tournaments</span></div>
@@ -325,37 +326,7 @@ hr {
   <div id="historyList">No tournament history available yet.</div>
 </section>
 
-<section id="prizes" class="section">
-  <p style="color:lime;">PRIZE SECTION IS WORKING</p>
-  <h2>💰 Prize Distribution</h2>
-  <p>Record winner payments. You will transfer the prize manually through UPI.</p>
-
-  <label>Tournament Name</label>
-  <input id="prizeTournament" placeholder="Enter tournament name">
-
-  <label>Winner Name</label>
-  <input id="prizeWinner" placeholder="Enter winner name">
-
-  <label>Winner Position</label>
-  <select id="prizePosition" onchange="setPrizeAmount()">
-    <option value="">Select Position</option>
-    <option value="1">🥇 1st Place</option>
-    <option value="2">🥈 2nd Place</option>
-    <option value="3">🥉 3rd Place</option>
-  </select>
-
-  <label>Prize Amount (₹)</label>
-  <input id="prizeAmount" type="number" readonly placeholder="Automatically selected">
-
-  <label>Winner UPI ID</label>
-  <input id="winnerUpi" placeholder="Enter winner UPI ID">
-
-  <button class="action" onclick="addPrize()">ADD WINNER</button>
-
-  <h3>Prize Payment Records</h3>
-  <div id="prizeList">No prize records yet.</div>
-</section>
-  </main>
+</main>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
@@ -378,7 +349,6 @@ let tournaments = {};
 let players = {};
 let rooms = {};
 let results = {};
-let prizeDistributions = {};
 
 const $ = id => document.getElementById(id);
 
@@ -403,7 +373,6 @@ function showSection(id) {
   if (id === "results") displayResults();
   if (id === "leaderboard") displayLeaderboard();
   if (id === "history") displayHistory();
-  if (id === "prizes") displayPrizes();
 }
 
 function showError(error) {
@@ -444,11 +413,6 @@ function startDatabaseListeners() {
     displayLeaderboard();
     displayHistory();
     updateStats();
-  }, showError);
-
-  db.ref("prizeDistributions").on("value", snapshot => {
-    prizeDistributions = snapshot.val() || {};
-    displayPrizes();
   }, showError);
 }
 
@@ -815,88 +779,8 @@ function displayHistory() {
   }).join("");
 }
 
-function setPrizeAmount() {
-  const amounts = {"1": 899, "2": 559, "3": 219};
-  $("prizeAmount").value = amounts[$("prizePosition").value] || "";
-}
-
-function addPrize() {
-  const tournament = $("prizeTournament").value.trim();
-  const winner = $("prizeWinner").value.trim();
-  const position = $("prizePosition").value;
-  const amount = Number($("prizeAmount").value);
-  const upi = $("winnerUpi").value.trim();
-
-  if (!tournament || !winner || !position || !upi) {
-    return alert("Please fill in all prize details.");
-  }
-
-  const data = {
-    tournament,
-    winner,
-    position,
-    amount,
-    upi,
-    paymentStatus: "Pending",
-    createdAt: Date.now()
-  };
-
-  db.ref("prizeDistributions").push(data)
-    .then(() => {
-      alert("Winner added. Prize payment is Pending.");
-      $("prizeTournament").value = "";
-      $("prizeWinner").value = "";
-      $("prizePosition").value = "";
-      $("prizeAmount").value = "";
-      $("winnerUpi").value = "";
-    })
-    .catch(showError);
-}
-
-function displayPrizes() {
-  const list = $("prizeList");
-  if (!list) return;
-
-  const entries = Object.entries(prizeDistributions);
-  if (!entries.length) {
-    list.innerHTML = "No prize records yet.";
-    return;
-  }
-
-  list.innerHTML = entries.map(([key, p]) => `
-    <div class="card">
-      <strong>${safe(p.winner || "-")}</strong>
-      <p>Tournament: ${safe(p.tournament || "-")}</p>
-      <p>Position: ${safe(p.position || "-")} | Prize: ₹${safe(p.amount || 0)}</p>
-      <p>UPI ID: ${safe(p.upi || "-")}</p>
-      <p>Payment Status: <strong>${safe(p.paymentStatus || "Pending")}</strong></p>
-      <button class="success" onclick="setPrizeStatus('${key}', 'Paid')">
-        MARK AS PAID
-      </button>
-      <button class="secondary" onclick="setPrizeStatus('${key}', 'Pending')">
-        MARK PENDING
-      </button>
-      <button class="danger" onclick="deletePrize('${key}')">
-        DELETE RECORD
-      </button>
-    </div>
-  `).join("");
-}
-
-function setPrizeStatus(key, status) {
-  db.ref("prizeDistributions/" + key)
-    .update({paymentStatus: status})
-    .catch(showError);
-}
-
-function deletePrize(key) {
-  if (!confirm("Delete this prize record?")) return;
-  db.ref("prizeDistributions/" + key).remove().catch(showError);
-}
-
 startDatabaseListeners();
 </script>
 
 </body>
 </html>
-  

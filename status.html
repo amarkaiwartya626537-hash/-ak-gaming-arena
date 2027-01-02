@@ -31,17 +31,6 @@ h1 { text-align: center; color: orange; font-size: 25px; }
 h2 { text-align: center; }
 p { color: #aaa; text-align: center; }
 
-input {
-  width: 100%;
-  padding: 15px;
-  margin-top: 15px;
-  background: #292929;
-  color: white;
-  border: 1px solid #555;
-  border-radius: 7px;
-  font-size: 16px;
-}
-
 button {
   width: 100%;
   padding: 15px;
@@ -75,150 +64,140 @@ button {
 </head>
 
 <body>
-
 <div class="container">
 
 <h1>⚔ AK GAMING ARENA</h1>
 <h2>REGISTRATION STATUS</h2>
 <p>Check your tournament application.</p>
 
-<input
-id="gameId"
-type="text"
-placeholder="Enter your Character ID"
->
-
-<button onclick="checkStatus()">CHECK MY STATUS</button>
+<button id="checkButton" onclick="checkStatus()">
+CHECK MY STATUS
+</button>
 
 <div id="result"></div>
 
 <a class="back" href="index.html">← Back to Home</a>
-
 </div>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 
 <script>
-
 const firebaseConfig = {
-  apiKey: "AIzaSyAOflog_myFgLUuimJE-EQ4izvwhsRvszI",
+  apiKey: "AIzaSyAOflog_myFgLUuimJE-QE4izvwhsRvszI",
   authDomain: "ak-gaming-arena.firebaseapp.com",
   databaseURL: "https://ak-gaming-arena-default-rtdb.asia-southeast1.firebasedatabase.app",
   projectId: "ak-gaming-arena",
   storageBucket: "ak-gaming-arena.firebasestorage.app",
   messagingSenderId: "521400801518",
-  appId: "1:521400801518:web:2f2b3705cf8fb0ddbd7bff",
-  measurementId: "G-BTMQ21Y98K"
+  appId: "1:521400801518:web:2f2b3705cf8fb7d7bff"
 };
 
-firebase.initializeApp(firebaseConfig);
-const database = firebase.database();
+const playerApp = firebase.initializeApp(firebaseConfig, "playerApp");
+const auth = playerApp.auth();
+const database = playerApp.database();
+
+const result = document.getElementById("result");
+const button = document.getElementById("checkButton");
+
+function addLine(text, color = "#aaa", tag = "p") {
+  const element = document.createElement(tag);
+  element.textContent = text;
+  element.style.color = color;
+  result.appendChild(element);
+}
 
 async function checkStatus() {
-
-  const gameId = document.getElementById("gameId").value.trim();
-  const result = document.getElementById("result");
-
+  button.disabled = true;
   result.style.display = "block";
-  result.textContent = "";
-
-  if (!gameId) {
-    result.textContent = "Please enter your Character ID.";
-    return;
-  }
-
-  result.textContent = "Checking registration...";
+  result.replaceChildren();
+  result.textContent = "Checking your registration...";
 
   try {
+    let user = auth.currentUser;
 
-    const snapshot = await database.ref("players").once("value");
-    const players = snapshot.val() || {};
+    if (!user) {
+      const credential = await auth.signInAnonymously();
+      user = credential.user;
+    }
 
-    const matches = Object.values(players).filter(player =>
-      String(player.gameId || "").trim() === gameId
-    );
+    const snapshot = await database.ref("players/" + user.uid).once("value");
+    const player = snapshot.val();
 
     result.replaceChildren();
 
-    if (matches.length === 0) {
-      result.textContent =
-        "No registration found. Please check your Character ID.";
+    if (!player) {
+      addLine(
+        "No registration found for this browser. Please register using this same browser.",
+        "orange"
+      );
       return;
     }
 
-    for (const player of matches) {
+    addLine("Player: " + (player.name || "N/A"));
+    addLine("Character ID: " + (player.gameId || "N/A"));
+    addLine("Tournament: " + (player.tournament || "N/A"));
 
-      const addLine = (text, color = "#aaa", tag = "p") => {
-        const element = document.createElement(tag);
-        element.textContent = text;
-        element.style.color = color;
-        result.appendChild(element);
-      };
+    const status = player.status || "Pending";
+    const payment = player.paymentStatus || "Unpaid";
 
-      addLine("Player: " + (player.name || "N/A"));
-      addLine("Character ID: " + player.gameId);
-      addLine("Tournament: " + (player.tournament || "N/A"));
+    addLine(
+      "Status: " + status,
+      status === "Approved" ? "#39d98a" :
+      status === "Rejected" ? "#ff5555" : "orange",
+      "h3"
+    );
 
-      const status = player.status || "Pending";
-      const statusColor =
-        status === "Approved" ? "#39d98a" :
-        status === "Rejected" ? "#ff5555" : "orange";
+    addLine(
+      "Payment: " + payment,
+      payment === "Paid" ? "#39d98a" : "orange"
+    );
 
-      addLine("Status: " + status, statusColor, "h3");
+    if (status === "Rejected") {
+      addLine("Your application was rejected.", "#ff5555");
+      return;
+    }
 
-      const payment = player.paymentStatus || "Unpaid";
-      addLine(
-        "Payment: " + payment,
-        payment === "Paid" ? "#39d98a" : "orange"
-      );
+    if (status !== "Approved") {
+      addLine("Your application is waiting for moderator approval.", "orange");
+      return;
+    }
 
-      if (status === "Approved") {
+    if (payment !== "Paid") {
+      addLine("Your registration is approved, but payment is not yet confirmed.", "orange");
+      return;
+    }
 
-        addLine("🎮 ROOM DETAILS", "orange", "h3");
+    addLine("🎮 ROOM DETAILS", "orange", "h3");
 
-        const roomSnapshot =
-          await database.ref("roomDetails").once("value");
+    const roomSnapshot =
+      await database.ref("roomDetails").once("value");
 
-        const room = roomSnapshot.val();
+    const room = roomSnapshot.val();
 
-        if (
-          room &&
-          room.published &&
-          room.tournament === player.tournament &&
-          payment === "Paid"
-        ) {
-          addLine("Room ID: " + (room.roomId || "N/A"));
-          addLine("Password: " + (room.password || "N/A"));
-          addLine("Map: " + (room.map || "N/A"));
-          addLine("Match Date: " + (room.date || "N/A"));
-          addLine("Match Time: " + (room.time || "N/A"));
-        } else {
-          addLine(
-            "Room details are not published for your tournament yet."
-          );
-        }
-
-      } else if (status === "Pending") {
-        addLine("Your application is waiting for approval.", "orange");
-      } else if (status === "Rejected") {
-        addLine("Your application was rejected.", "#ff5555");
-      }
-
-      const divider = document.createElement("hr");
-      divider.style.borderColor = "#555";
-      result.appendChild(divider);
+    if (
+      room &&
+      room.published === true &&
+      room.tournament === player.tournament
+    ) {
+      addLine("Room ID: " + (room.roomId || "N/A"), "white");
+      addLine("Password: " + (room.password || "N/A"), "white");
+      addLine("Map: " + (room.map || "N/A"));
+      addLine("Match Date: " + (room.date || "N/A"));
+      addLine("Match Time: " + (room.time || "N/A"));
+    } else {
+      addLine("Room details are not published for your tournament yet.");
     }
 
   } catch (error) {
     console.error(error);
-    result.textContent =
-      "Unable to check status. Please try again later.";
+    result.replaceChildren();
+    addLine("Unable to check status: " + error.message, "#ff6666");
+  } finally {
+    button.disabled = false;
   }
 }
-
 </script>
-
 </body>
 </html>
-

@@ -169,7 +169,39 @@ th{color:#ff829c}
 </head>
 
 <body>
+<div id="loginScreen" style="
+position:fixed;inset:0;z-index:1000;
+background:#09090d;display:flex;
+align-items:center;justify-content:center;
+padding:20px;">
+  <div style="
+  background:#14141c;border:1px solid #ff1744;
+  padding:25px;border-radius:15px;
+  width:100%;max-width:380px;">
+    <h2 style="color:#ff1744;text-align:center">
+      AK GAMING ARENA
+    </h2>
+    <p style="text-align:center;color:#9999a8">
+      Moderator Admin Login
+    </p>
 
+    <label>Email</label>
+    <input id="adminEmail" type="email"
+    placeholder="Admin email">
+
+    <label>Password</label>
+    <input id="adminPassword" type="password"
+    placeholder="Admin password">
+
+    <button id="loginButton" class="primary"
+    style="width:100%;margin-top:20px">
+      LOGIN
+    </button>
+
+    <p id="loginError"
+    style="color:#ff829c;font-size:13px"></p>
+  </div>
+</div>
 <div class="overlay" id="overlay"></div>
 
 <aside class="sidebar" id="sidebar">
@@ -315,7 +347,7 @@ th{color:#ff829c}
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
-
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script>
 const firebaseConfig={
  apiKey:"AIzaSyAOflog_myFgLUuimJE-eQ4izvwhsRvszI",

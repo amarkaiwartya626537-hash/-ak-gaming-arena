@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AK GAMING ARENA - Player Registration</title>
+<title>AK GAMING ARENA - Registration</title>
 
 <style>
 * { box-sizing: border-box; }
@@ -12,138 +12,145 @@
 body {
   margin: 0;
   padding: 20px;
-  min-height: 100vh;
   background: #080808;
   color: white;
   font-family: Arial, sans-serif;
 }
 
 .container {
-  max-width: 450px;
-  margin: 25px auto;
-  padding: 25px 20px;
-  background: #1b1b1b;
-  border: 2px solid orange;
-  border-radius: 15px;
+  max-width: 480px;
+  margin: 20px auto;
+  padding: 25px;
+  background: #151515;
+  border: 1px solid #ff7900;
+  border-radius: 14px;
 }
 
-h1 { color: orange; text-align: center; font-size: 24px; }
-h2 { text-align: center; font-size: 19px; }
-.subtitle { color: #aaa; text-align: center; }
+h1 {
+  color: #ff7900;
+  text-align: center;
+  font-size: 26px;
+}
 
-label { display: block; margin: 18px 0 8px; }
+.subtitle {
+  text-align: center;
+  color: #ccc;
+}
+
+label {
+  display: block;
+  margin-top: 16px;
+  margin-bottom: 7px;
+  font-weight: bold;
+}
 
 input, select {
   width: 100%;
-  padding: 14px;
-  background: #292929;
-  color: white;
-  border: 1px solid #555;
+  padding: 13px;
   border-radius: 7px;
-  font-size: 15px;
+  border: 1px solid #444;
+  background: #222;
+  color: white;
+  font-size: 16px;
+}
+
+.fee {
+  margin-top: 20px;
+  padding: 15px;
+  background: #292016;
+  border-radius: 8px;
+  text-align: center;
+  color: #ff9b36;
+  line-height: 1.7;
 }
 
 button {
   width: 100%;
   padding: 15px;
-  margin-top: 25px;
-  background: orange;
-  color: black;
+  margin-top: 22px;
+  background: #ff7900;
   border: none;
   border-radius: 8px;
-  font-size: 16px;
+  color: white;
+  font-size: 17px;
   font-weight: bold;
 }
 
-#message {
-  text-align: center;
-  color: orange;
-  line-height: 1.5;
+button:disabled {
+  opacity: 0.6;
 }
 
-.back {
-  display: block;
+#message {
+  margin-top: 18px;
   text-align: center;
-  color: orange;
-  margin-top: 20px;
-  text-decoration: none;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+footer {
+  text-align: center;
+  color: #888;
+  margin-top: 22px;
+  font-size: 12px;
 }
 </style>
 </head>
 
 <body>
+
 <div class="container">
 
-<h1>⚔ AK GAMING ARENA</h1>
-<h2>PLAYER REGISTRATION</h2>
-<p class="subtitle">Register for your next battle!</p>
+<h1>AK GAMING ARENA</h1>
+<p class="subtitle">Tournament Registration</p>
 
 <form id="registrationForm">
 
-<label>Player Full Name</label>
-<input id="playerName" type="text"
-placeholder="Enter your name" required maxlength="60">
+<label>Player Name</label>
+<input id="name" required>
 
 <label>In-Game Name (IGN)</label>
-<input id="ign" type="text"
-placeholder="Enter PUBG/BGMI name" required maxlength="30">
+<input id="ign" required>
 
 <label>Character ID</label>
-<input id="gameId" type="text"
-placeholder="Enter your game ID" required maxlength="30">
+<input id="gameId" required>
 
-<label>WhatsApp Number</label>
-<input id="phone" type="tel"
-placeholder="Enter 10-digit mobile number"
-pattern="[0-9]{10}" maxlength="10" required>
+<label>WhatsApp Phone Number</label>
+<input id="phone" type="tel" pattern="[0-9]{10}" maxlength="10" required>
 
 <label>Select Tournament</label>
 <select id="tournament" required>
-<option value="">Choose Tournament</option>
-<option value="ERANGLE PRO LEAGUE">ERANGLE PRO LEAGUE</option>
-<option value="DAILY BATTLE">DAILY BATTLE</option>
+  <option value="">Select Tournament</option>
+  <option value="ERANGLE PRO LEAGUE">ERANGLE PRO LEAGUE</option>
+  <option value="DAILY BATTLE">DAILY BATTLE</option>
 </select>
 
-<label>Team Name (Optional)</label>
-<input id="team" type="text"
-placeholder="Enter team name" maxlength="40">
+<label>Team</label>
+<select id="team">
+  <option value="SOLO">SOLO</option>
+  <option value="DUO">DUO</option>
+  <option value="SQUAD">SQUAD</option>
+</select>
 
-<div style="margin-top:25px;padding:18px;background:#292929;border:1px solid orange;border-radius:10px;text-align:center;">
-
-<h2 style="color:orange;">💳 Tournament Entry Fee</h2>
-<h1 style="color:white;">₹30</h1>
-
-<p style="color:#ccc;">Pay using PhonePe, Google Pay or any UPI app.</p>
-
-<p style="color:orange;font-weight:bold;">UPI ID</p>
-<p style="color:white;font-size:17px;">6265371093@ybl</p>
-
-<button type="button"
-onclick="navigator.clipboard.writeText('6265371093@ybl').then(() => alert('UPI ID copied!')).catch(() => alert('Please copy the UPI ID manually.'))"
-style="margin-top:5px;background:#ffb000;padding:12px;">
-COPY UPI ID
-</button>
-
-<p style="color:#aaa;font-size:12px;">
-After payment, keep your transaction ID for verification.
-</p>
-
-<p style="color:orange;font-size:12px;">QR code coming soon.</p>
+<div class="fee">
+  Entry Fee: ₹30 per player<br>
+  UPI ID: 6265371093@ybl
 </div>
 
-<label>UPI Transaction ID (UTR)</label>
-<input id="transactionId" type="text"
-placeholder="Enter your payment transaction ID"
-maxlength="50" required>
+<label>Payment Transaction ID</label>
+<input id="transactionId" required>
 
 <button type="submit" id="submitButton">
 SUBMIT REGISTRATION
 </button>
 
-<p id="message" role="status"></p>
 </form>
 
-<a class="back" href="index.html">← Back to Home</a>
+<div id="message"></div>
+
+<footer>
+AK GAMING ARENA © 2027
+</footer>
+
 </div>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -151,6 +158,7 @@ SUBMIT REGISTRATION
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 
 <script>
+
 const firebaseConfig = {
   apiKey: "AIzaSyAOflog_myFgLUimJE-eQ4izvwhsRvszI",
   authDomain: "ak-gaming-arena.firebaseapp.com",
@@ -162,43 +170,50 @@ const firebaseConfig = {
   measurementId: "G-BTMQ21Y98K"
 };
 
-// Separate player app so moderator login is not disturbed.
-const playerApp = firebase.initializeApp(firebaseConfig, "playerApp");
-const auth = playerApp.auth();
-const database = playerApp.database();
+firebase.initializeApp(firebaseConfig);
+
+const auth = firebase.auth();
+const db = firebase.database();
 
 const form = document.getElementById("registrationForm");
 const message = document.getElementById("message");
-const button = document.getElementById("submitButton");
+const submitButton = document.getElementById("submitButton");
 
 form.addEventListener("submit", async function(event) {
+
   event.preventDefault();
 
-  button.disabled = true;
-  button.textContent = "SUBMITTING...";
-  message.textContent = "Connecting securely...";
+  submitButton.disabled = true;
+  submitButton.textContent = "PLEASE WAIT...";
+  message.textContent = "Connecting to Firebase...";
 
   try {
-    const credential = await auth.signInAnonymously();
-    const uid = credential.user.uid;
 
-    const playerRef = database.ref("players/" + uid);
-    const existing = await playerRef.once("value");
+    let user = auth.currentUser;
 
-    if (existing.exists()) {
-      message.textContent =
-        "This browser already has a registration. Please check your status.";
-      return;
+    if (!user) {
+      const result = await auth.signInAnonymously();
+      user = result.user;
+    }
+
+    const playerRef = db.ref("players/" + user.uid);
+
+    const existingPlayer = await playerRef.once("value");
+
+    if (existingPlayer.exists()) {
+      throw new Error(
+        "A registration already exists on this browser. Please contact the moderator."
+      );
     }
 
     const player = {
-      name: document.getElementById("playerName").value.trim(),
+      name: document.getElementById("name").value.trim(),
       ign: document.getElementById("ign").value.trim(),
       gameId: document.getElementById("gameId").value.trim(),
       phone: document.getElementById("phone").value.trim(),
-      transactionId: document.getElementById("transactionId").value.trim(),
       tournament: document.getElementById("tournament").value,
-      team: document.getElementById("team").value.trim(),
+      team: document.getElementById("team").value,
+      transactionId: document.getElementById("transactionId").value.trim(),
       status: "Pending",
       paymentStatus: "Unpaid",
       registeredAt: Date.now()
@@ -206,18 +221,27 @@ form.addEventListener("submit", async function(event) {
 
     await playerRef.set(player);
 
-    form.reset();
+    message.style.color = "#00e676";
     message.textContent =
-      "Registration submitted successfully! Waiting for moderator approval.";
+      "Registration successful! Your registration is Pending. The moderator will verify your payment.";
+
+    form.reset();
 
   } catch (error) {
-    console.error(error);
+
+    message.style.color = "#ff5252";
     message.textContent = "Registration error: " + error.message;
+
   } finally {
-    button.disabled = false;
-    button.textContent = "SUBMIT REGISTRATION";
+
+    submitButton.disabled = false;
+    submitButton.textContent = "SUBMIT REGISTRATION";
+
   }
+
 });
+
 </script>
+
 </body>
 </html>

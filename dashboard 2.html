@@ -173,6 +173,9 @@ button:disabled { opacity: .6; }
   <button onclick="showSection('room')">🔑 Room Details</button>
   <button onclick="showSection('results')">🏆 Match Results</button>
   <button onclick="showSection('leaderboard')">🏆 Leaderboard</button>
+  <button onclick="showSection('prizes')">
+  💰 Prize Distribution
+</button>
   <button onclick="showSection('history')">📜 Tournament History</button>
 </div>
 
@@ -253,10 +256,69 @@ button:disabled { opacity: .6; }
 
 <section id="history" class="section">
   <h2>📜 TOURNAMENT HISTORY</h2>
+  <section id="prizes" class="section">
+  <h2>💰 Prize Distribution</h2>
+  <p>Record and manage tournament winner payments.</p>
+
+  <label>Tournament Name</label>
+  <input id="prizeTournament" placeholder="Tournament Name">
+
+  <label>Winner Name</label>
+  <input id="prizeWinner" placeholder="Winner Name">
+
+  <label>Winner Position</label>
+  <select id="prizePosition" onchange="setPrizeAmount()">
+    <option value="">Select Position</option>
+    <option value="1">🥇 1st Place</option>
+    <option value="2">🥈 2nd Place</option>
+    <option value="3">🥉 3rd Place</option>
+  </select>
+
+  <label>Prize Amount (₹)</label>
+  <input id="prizeAmount" type="number" readonly placeholder="Prize amount">
+
+  <label>Winner UPI ID</label>
+  <input id="winnerUpi" placeholder="Enter winner UPI ID">
+
+  <button class="action" onclick="addPrize()">
+    ADD WINNER
+  </button>
+
+  <h3>Prize Payment Records</h3>
+  <div id="prizeList">Loading prize records...</div>
+</section>
   <p>Previously completed tournaments and their results.</p>
   <div id="historyList">No tournament history available yet.</div>
 </section>
+<section id="prizes" class="section">
+  <h2>💰 Prize Distribution</h2>
+  <p>Manage tournament winner payments.</p>
 
+  <label>Tournament Name</label>
+  <input id="prizeTournament" placeholder="Tournament Name">
+
+  <label>Winner Name</label>
+  <input id="prizeWinner" placeholder="Winner Name">
+
+  <label>Winner Position</label>
+  <select id="prizePosition" onchange="setPrizeAmount()">
+    <option value="">Select Position</option>
+    <option value="1">🥇 1st Place</option>
+    <option value="2">🥈 2nd Place</option>
+    <option value="3">🥉 3rd Place</option>
+  </select>
+
+  <label>Prize Amount (₹)</label>
+  <input id="prizeAmount" type="number" readonly placeholder="Prize Amount">
+
+  <label>Winner UPI ID</label>
+  <input id="winnerUpi" placeholder="Enter Winner UPI ID">
+
+  <button class="action" onclick="addPrize()">ADD WINNER</button>
+
+  <h3>Prize Payment Records</h3>
+  <div id="prizeList">No prize records yet.</div>
+</section>
 <button class="logout" onclick="logout()">LOGOUT</button>
 
 </div>
@@ -297,7 +359,8 @@ let players = {};
 let tournaments = {};
 let results = {};
 let room = null;
-
+let prizeDistributions = {};
+  
 const statusBox = document.getElementById("connectionStatus");
 
 function showSection(id) {
@@ -312,6 +375,8 @@ function showSection(id) {
   if (id === "leaderboard") displayLeaderboard();
   if (id === "history") displayHistory();
   if (id === "room") renderRoomStatus();
+  if (id === "prizes") displayPrizes();
+  
 }
 
 function showError(error) {
@@ -362,6 +427,10 @@ db.ref("matchResults").on("value", snapshot => {
 db.ref("roomDetails").on("value", snapshot => {
   room = snapshot.val() || null;
   renderRoomStatus();
+}, showError);
+  db.ref("prizeDistributions").on("value", snapshot => {
+  prizeDistributions = snapshot.val() || {};
+  displayPrizes();
 }, showError);
 
 db.ref(".info/connected").on("value", snapshot => {
@@ -751,7 +820,126 @@ function displayHistory() {
     list.appendChild(card);
   });
 }
+// PRIZE DISTRIBUTION
 
+function setPrizeAmount() {
+  const position = document.getElementById("prizePosition").value;
+
+  const prizes = {
+    "1": 899,
+    "2": 559,
+    "3": 219
+  };
+
+  document.getElementById("prizeAmount").value =
+    prizes[position] || "";
+}
+
+async function addPrize() {
+  const tournament = document.getElementById("prizeTournament").value.trim();
+  const winner = document.getElementById("prizeWinner").value.trim();
+  const position = document.getElementById("prizePosition").value;
+  const amount = document.getElementById("prizeAmount").value;
+  const upi = document.getElementById("winnerUpi").value.trim();
+
+  if (!tournament || !winner || !position || !amount || !upi) {
+    alert("Please fill all prize details.");
+    return;
+  }
+
+  try {
+    await db.ref("prizeDistributions").push({
+      tournament,
+      winner,
+      position: Number(position),
+      amount: Number(amount),
+      upi,
+      paymentStatus: "Pending",
+      createdAt: Date.now()
+    });
+
+    document.getElementById("prizeTournament").value = "";
+    document.getElementById("prizeWinner").value = "";
+    document.getElementById("prizePosition").value = "";
+    document.getElementById("prizeAmount").value = "";
+    document.getElementById("winnerUpi").value = "";
+
+    alert("Winner added successfully!");
+  } catch (error) {
+    alert("Could not add winner: " + error.message);
+  }
+}
+
+function displayPrizes() {
+  const list = document.getElementById("prizeList");
+  list.replaceChildren();
+
+  const entries = Object.entries(prizeDistributions);
+
+  if (!entries.length) {
+    list.textContent = "No prize records yet.";
+    return;
+  }
+
+  entries.forEach(([id, p]) => {
+    const card = makeCard();
+
+    const positions = {
+      1: "🥇 1st Place",
+      2: "🥈 2nd Place",
+      3: "🥉 3rd Place"
+    };
+
+    addText(card, "h3", p.winner);
+    addText(card, "p", "Tournament: " + safeText(p.tournament));
+    addText(card, "p", "Position: " + positions[p.position]);
+    addText(card, "p", "Prize: ₹" + p.amount);
+    addText(card, "p", "UPI ID: " + safeText(p.upi));
+
+    const status = addText(card, "h3",
+      "Payment: " + (p.paymentStatus || "Pending"));
+
+    status.style.color =
+      p.paymentStatus === "Paid" ? "#39d98a" : "orange";
+
+    const paid = document.createElement("button");
+    paid.className = "action";
+    paid.textContent = "MARK AS PAID";
+
+    paid.onclick = async () => {
+      if (!confirm("Confirm that you have paid ₹" + p.amount +
+          " to " + p.winner + "?")) return;
+
+      try {
+        await db.ref("prizeDistributions/" + id).update({
+          paymentStatus: "Paid",
+          paidAt: Date.now()
+        });
+        alert("Prize payment marked as paid!");
+      } catch (error) {
+        alert(error.message);
+      }
+    };
+
+    const pending = document.createElement("button");
+    pending.className = "action danger";
+    pending.textContent = "MARK PENDING";
+
+    pending.onclick = async () => {
+      try {
+        await db.ref("prizeDistributions/" + id).update({
+          paymentStatus: "Pending",
+          paidAt: null
+        });
+      } catch (error) {
+        alert(error.message);
+      }
+    };
+
+    card.append(paid, pending);
+    list.appendChild(card);
+  });
+}
 function logout() {
   auth.signOut().then(() => {
     window.location.replace("login.html");

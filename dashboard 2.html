@@ -609,38 +609,86 @@ document.addEventListener("click",async e=>{
  finally{button.disabled=false}
 });
 
-try{
- if(!firebase.apps.length)firebase.initializeApp(firebaseConfig);
- db=firebase.database();
 
- db.ref(".info/connected").on("value",snap=>{
-  const connected=snap.val()===true;
-  el("connection").textContent=connected?"● FIREBASE CONNECTED":"● CONNECTING...";
-  el("connection").style.color=connected?"#36e99a":"#ff829c";
-  el("homeConnection").textContent=connected?"Firebase database connected.":"Waiting for Firebase connection...";
- });
+try {
+  if (!firebase.apps.length) {
+    firebase.initializeApp(firebaseConfig);
+  }
 
- function listen(path,key,render){
-  db.ref(path).on("value",snap=>{
-   state[key]=snap.val()||{};
-   render();
-   updateStats();
-  },err=>{
-   el("connection").textContent="DATABASE ERROR";
-   el("homeConnection").textContent=err.message;
+  const auth = firebase.auth();
+  db = firebase.database();
+
+  const adminUID = "o6i1M7USZJXD4pfmw7JCQ0cWpy52";
+
+  el("loginButton").addEventListener("click", async () => {
+    const email = el("adminEmail").value.trim();
+    const password = el("adminPassword").value;
+
+    if (!email || !password) {
+      el("loginError").textContent = "Enter email and password.";
+      return;
+    }
+
+    el("loginButton").disabled = true;
+    el("loginError").textContent = "Signing in...";
+
+    try {
+      const result = await auth.signInWithEmailAndPassword(
+        email, password
+      );
+
+      if (result.user.uid !== adminUID) {
+        await auth.signOut();
+        throw new Error("This account is not the authorised admin.");
+      }
+
+      el("loginScreen").style.display = "none";
+      el("loginError").textContent = "";
+
+      startDatabase();
+
+    } catch (error) {
+      el("loginError").textContent = error.message;
+    } finally {
+      el("loginButton").disabled = false;
+    }
   });
- }
 
- listen("tournaments","tournaments",renderTournaments);
- listen("players","players",()=>{renderPlayers();renderPayments()});
- listen("roomDetails","rooms",renderRooms);
- listen("matchResults","results",renderResults);
+  function startDatabase() {
+    db.ref(".info/connected").on("value", snap => {
+      const connected = snap.val() === true;
+      el("connection").textContent = connected
+        ? "● FIREBASE CONNECTED"
+        : "● CONNECTING...";
+      el("homeConnection").textContent = connected
+        ? "Firebase database connected."
+        : "Waiting for Firebase connection...";
+    });
 
-}catch(err){
- el("connection").textContent="FIREBASE ERROR";
- el("homeConnection").textContent=err.message;
- alert("Firebase setup error: "+err.message);
+    function listen(path, key, render) {
+      db.ref(path).on("value", snap => {
+        state[key] = snap.val() || {};
+        render();
+        updateStats();
+      }, err => {
+        el("connection").textContent = "DATABASE ERROR";
+        el("homeConnection").textContent = err.message;
+      });
+    }
+
+    listen("tournaments", "tournaments", renderTournaments);
+    listen("players", "players", () => {
+      renderPlayers();
+      renderPayments();
+    });
+    listen("roomDetails", "rooms", renderRooms);
+    listen("matchResults", "results", renderResults);
+  }
+
+} catch (err) {
+  el("loginError").textContent = err.message;
 }
+
 </script>
 </body>
 </html>
